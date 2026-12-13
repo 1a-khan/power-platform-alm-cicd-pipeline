@@ -22,8 +22,37 @@ The form lives in Git, not only in Tally:
 |---|---|
 | `tally/build_form.py` | Source of truth: pages, fields, validation, conditional logic, summary page |
 | `tally/form.json` | Generated API payload (`python3 tally/build_form.py`) |
-| `tally/deploy.py` | Creates the form on the first run, afterwards replaces it (`python3 tally/deploy.py`) |
+| `tally/deploy.py` | Creates the form on the first run, afterwards replaces it. `--target dev` (default) or `--target staging`. Saves the live form to `tally/export/backups/` before each update |
 | `tally/export.py` | Saves the live form to `tally/export/form.live.json`, to catch changes made in the Tally editor |
 
 Block IDs are stable between builds, so the field keys in the webhook payload don't change.
+
+## Pipeline: Dev → Staging
+
+```
+init-demo (Dev, unmanaged)
+   │  export-solution.yml   manual: Actions → "Export solution from Dev"
+   ▼
+solution/Raumvergabe/       pull request with readable diff
+   │  deploy-staging.yml    automatic after merge to main
+   ▼
+init-staging (managed)  →  then the Tally Staging form (same form.json)
+```
+
+| File | Purpose |
+|---|---|
+| `.github/workflows/export-solution.yml` | Sets version `1.0.0.<run>`, exports from Dev, unpacks into `solution/`, opens a pull request |
+| `.github/workflows/deploy-staging.yml` | Packs the managed solution, imports it into init-staging with the settings file, then deploys the Tally Staging form |
+| `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets are filled in at runtime from GitHub Secrets |
+
+The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `true`.
+
+Needed once before it runs:
+
+- Entra ID app registration with client secret, added as application user in init-demo and init-staging
+- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`
+- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`
+- GitHub environment `staging`
+- Connections (Outlook, Dataverse) in init-staging, their IDs in `deploy/staging.settings.json`
+- After the first import: flows switched on, Staging form webhook set to the Staging flow URL
 

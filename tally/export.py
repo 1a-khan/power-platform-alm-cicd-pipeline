@@ -15,7 +15,7 @@ from tally_api import load_env, request
 OUT = Path(__file__).with_name("export") / "form.live.json"
 
 env = load_env()
-form_id = env.get("TALLY_FORM_ID") or sys.exit("TALLY_FORM_ID is missing in .env (run deploy.py first)")
+form_id = env.get("TALLY_FORM_ID_DEV") or env.get("TALLY_FORM_ID") or sys.exit("TALLY_FORM_ID_DEV is missing in .env (run deploy.py first)")
 form = request(env, "GET", f"/forms/{form_id}")
 for volatile in ("updatedAt", "numberOfSubmissions", "isClosed"):
     form.pop(volatile, None)

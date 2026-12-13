@@ -1,6 +1,9 @@
-"""Small Tally API client (standard library only). Reads settings from .env."""
+"""Small Tally API client (standard library only).
+
+Reads settings from .env; environment variables override it (used in CI)."""
 
 import json
+import os
 import sys
 import urllib.error
 import urllib.request
@@ -19,6 +22,8 @@ def load_env():
             if line and not line.startswith("#") and "=" in line:
                 k, v = line.split("=", 1)
                 env[k.strip()] = v.strip().strip('"').strip("'")
+    # Variables from the process environment (e.g. GitHub Actions) win over .env
+    env.update({k: v for k, v in os.environ.items() if k.startswith("TALLY_") and v})
     if not env.get("TALLY_API_KEY"):
         sys.exit("TALLY_API_KEY is missing in .env")
     return env

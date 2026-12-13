@@ -1,0 +1,85 @@
+# Export the solution from Dev (init-demo) into Git as a pull request.
+# Run it by hand: Actions → "Export solution from Dev" → Run workflow.
+name: Export solution from Dev
+
+on:
+  workflow_dispatch:
+    inputs:
+      message:
+        description: "What changed?"
+        required: true
+
+permissions:
+  contents: write
+  pull-requests: write
+
+env:
+  SOLUTION: Raumvergabe
+
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: microsoft/powerplatform-actions/actions-install@v1
+
+      # Version number traceable to the run: 1.0.0.<run>
+      - uses: microsoft/powerplatform-actions/set-online-solution-version@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ vars.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ vars.PP_TENANT_ID }}
+          name: ${{ env.SOLUTION }}
+          version: 1.0.0.${{ github.run_number }}
+
+      # Unmanaged and managed export, both needed for unpack "Both"
+      - uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ vars.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ vars.PP_TENANT_ID }}
+          solution-name: ${{ env.SOLUTION }}
+          solution-output-file: out/${{ env.SOLUTION }}.zip
+          run-asynchronously: true
+
+      - uses: microsoft/powerplatform-actions/export-solution@v1
+        with:
+          environment-url: ${{ vars.PP_DEV_URL }}
+          app-id: ${{ vars.PP_APP_ID }}
+          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
+          tenant-id: ${{ vars.PP_TENANT_ID }}
+          solution-name: ${{ env.SOLUTION }}
+          solution-output-file: out/${{ env.SOLUTION }}_managed.zip
+          managed: true
+          run-asynchronously: true
+
+      # Unpack into readable XML/JSON files
+      - uses: microsoft/powerplatform-actions/unpack-solution@v1
+        with:
+          solution-file: out/${{ env.SOLUTION }}.zip
+          solution-folder: solution/${{ env.SOLUTION }}
+          solution-type: Both
+          overwrite-files: true
+
+      # Changes go in as a pull request, so they are reviewed before Staging
+      - name: Create pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MESSAGE: ${{ inputs.message }}
+        run: |
+          branch="export/run-${{ github.run_number }}"
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git checkout -b "$branch"
+          git add solution/
+          if git diff --cached --quiet; then
+            echo "No changes in the solution."
+            exit 0
+          fi
+          git commit -m "Export ${SOLUTION} 1.0.0.${{ github.run_number }}: ${MESSAGE}"
+          git push origin "$branch"
+          gh pr create --title "Solution export: ${MESSAGE}" \
+                       --body "Exported from init-demo, version 1.0.0.${{ github.run_number }}."

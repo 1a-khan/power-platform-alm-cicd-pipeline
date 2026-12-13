@@ -17,3 +17,4 @@ node_modules/
 .vscode/
 .DS_Store
 __pycache__/
+tally/export/backups/
