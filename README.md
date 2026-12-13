@@ -13,4 +13,3 @@ Room booking request process: Tally form → Power Automate → Dataverse → ap
 ## Setup
 
 1. Copy `.env.example` to `.env` and add the Tally API key.
-2. Never commit secrets: `.env` is ignored by Git.

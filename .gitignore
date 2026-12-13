@@ -10,6 +10,7 @@
 bin/
 obj/
 *.zip
+PLATFORM-SETUP.md
 
 # Node / editor / OS
 node_modules/
