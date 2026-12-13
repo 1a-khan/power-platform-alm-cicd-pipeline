@@ -1,0 +1,86 @@
+{
+  "method": "POST",
+  "path": "GlobalOptionSetDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata",
+    "Name": "raum_veranstaltungsart",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Veranstaltungsart",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "IsGlobal": true,
+    "OptionSetType": "Picklist",
+    "Options": [
+      {
+        "Value": 880390000,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Vortrag/Lesung",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390001,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Workshop/Seminar",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390002,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Versammlung/Sitzung",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390003,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Kulturveranstaltung",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390004,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Ausstellung",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390005,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Sonstiges",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

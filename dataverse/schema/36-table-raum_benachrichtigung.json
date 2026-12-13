@@ -1,0 +1,74 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata",
+    "SchemaName": "raum_benachrichtigung",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Benachrichtigung",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "DisplayCollectionName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Benachrichtigungen",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "OwnershipType": "UserOwned",
+    "HasActivities": false,
+    "HasNotes": false,
+    "IsActivity": false,
+    "IsAuditEnabled": {
+      "Value": true,
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyauditsettings"
+    },
+    "Attributes": [
+      {
+        "@odata.type": "Microsoft.Dynamics.CRM.StringAttributeMetadata",
+        "SchemaName": "raum_nachrichtenid",
+        "DisplayName": {
+          "LocalizedLabels": [
+            {
+              "Label": "Nachrichten-ID",
+              "LanguageCode": 1033
+            }
+          ]
+        },
+        "Description": {
+          "LocalizedLabels": [
+            {
+              "Label": "",
+              "LanguageCode": 1033
+            }
+          ]
+        },
+        "IsPrimaryName": true,
+        "RequiredLevel": {
+          "Value": "None",
+          "CanBeChanged": true,
+          "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+        },
+        "MaxLength": 100,
+        "FormatName": {
+          "Value": "Text"
+        },
+        "AutoNumberFormat": "MAIL-{SEQNUM:6}"
+      }
+    ]
+  }
+}

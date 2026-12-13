@@ -1,0 +1,9 @@
+{
+  "method": "POST",
+  "path": "environmentvariabledefinitions",
+  "body": {
+    "schemaname": "raum_AdminEmail",
+    "displayname": "Admin E-Mail",
+    "type": 100000000
+  }
+}

@@ -1,20 +1,39 @@
-# Secrets
+# ---------------------------------------------------------------------------
+# Secrets: API keys, webhook URLs and secrets live only in .env
+# ---------------------------------------------------------------------------
 .env
 .env.*
 !.env.example
 
-# Interview email (personal data, stays local)
+# ---------------------------------------------------------------------------
+# Personal and environment data (stays local)
+# ---------------------------------------------------------------------------
+# Interview email
 *.pdf
+# Tenant IDs, environment URLs, billing details
+PLATFORM-SETUP.md
+# Browser-agent report (request bodies are in dataverse/schema/)
+SETUP-REPORT-Raumvergabe.md
 
+# ---------------------------------------------------------------------------
+# Tally
+# ---------------------------------------------------------------------------
+# Real webhook payloads with test data
+tally/fixtures/*.local.json
+# Automatic backups of the live form before each deploy
+tally/export/backups/
+
+# ---------------------------------------------------------------------------
 # Power Platform CLI build output
+# ---------------------------------------------------------------------------
 bin/
 obj/
 *.zip
-PLATFORM-SETUP.md
 
-# Node / editor / OS
+# ---------------------------------------------------------------------------
+# Python, Node, editor, OS
+# ---------------------------------------------------------------------------
+__pycache__/
 node_modules/
 .vscode/
 .DS_Store
-__pycache__/
-tally/export/backups/

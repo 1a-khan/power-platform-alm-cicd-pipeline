@@ -1,0 +1,42 @@
+{
+  "method": "POST",
+  "path": "GlobalOptionSetDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata",
+    "Name": "raum_entscheidungsquelle",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Entscheidungsquelle",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "IsGlobal": true,
+    "OptionSetType": "Picklist",
+    "Options": [
+      {
+        "Value": 880390000,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Backoffice",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390001,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "E-Mail-Link",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

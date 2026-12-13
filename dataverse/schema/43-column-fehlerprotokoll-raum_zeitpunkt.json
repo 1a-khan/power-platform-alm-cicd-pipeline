@@ -1,0 +1,33 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_fehlerprotokoll')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.DateTimeAttributeMetadata",
+    "SchemaName": "raum_zeitpunkt",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Zeitpunkt",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "ApplicationRequired",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "Format": "DateAndTime",
+    "DateTimeBehavior": {
+      "Value": "UserLocal"
+    }
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "method": "POST",
+  "path": "GlobalOptionSetDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata",
+    "Name": "raum_benachrichtigungsstatus",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Benachrichtigungsstatus",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "IsGlobal": true,
+    "OptionSetType": "Picklist",
+    "Options": [
+      {
+        "Value": 880390000,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Ausstehend",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390001,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Gesendet",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390002,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Fehler",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390003,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Erneut gesendet",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

@@ -7,7 +7,8 @@ Room booking request process: Tally form → Power Automate → Dataverse → ap
 | Path | Content |
 |---|---|
 | `tally/` | Tally form as JSON plus deploy/export scripts |
-| `solution/` | Power Platform solution, unpacked with `pac solution clone` / `sync` |
+| `solution/` | Power Platform solution, exported from Dev by the pipeline |
+| `dataverse/schema/` | The Web API requests that created the data model (record, not a deploy source) |
 | `.github/workflows/` | Deployment Dev → Staging → Production |
 
 ## Setup

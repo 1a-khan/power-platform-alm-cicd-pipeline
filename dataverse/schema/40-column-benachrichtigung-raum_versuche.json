@@ -1,0 +1,32 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_benachrichtigung')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.IntegerAttributeMetadata",
+    "SchemaName": "raum_versuche",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Versuche",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "None",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "Format": "None",
+    "MinValue": 0,
+    "MaxValue": 100
+  }
+}

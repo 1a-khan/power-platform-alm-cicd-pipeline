@@ -1,0 +1,33 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_antrag')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.StringAttributeMetadata",
+    "SchemaName": "raum_organisation",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Organisation",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "None",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "MaxLength": 200,
+    "FormatName": {
+      "Value": "Text"
+    }
+  }
+}

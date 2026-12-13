@@ -1,0 +1,31 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_antrag')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.PicklistAttributeMetadata",
+    "SchemaName": "raum_zustaendigkeit",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Zuständigkeit",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "None",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "DefaultFormValue": -1,
+    "GlobalOptionSet@odata.bind": "/GlobalOptionSetDefinitions(00d302f2-38f7-f111-a2d0-e4fb1efa97b2)"
+  }
+}

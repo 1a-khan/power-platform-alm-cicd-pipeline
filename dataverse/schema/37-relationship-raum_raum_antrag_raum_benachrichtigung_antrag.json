@@ -1,0 +1,49 @@
+{
+  "method": "POST",
+  "path": "RelationshipDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata",
+    "SchemaName": "raum_raum_antrag_raum_benachrichtigung_antrag",
+    "ReferencedEntity": "raum_antrag",
+    "ReferencingEntity": "raum_benachrichtigung",
+    "CascadeConfiguration": {
+      "Assign": "Cascade",
+      "Delete": "Cascade",
+      "Merge": "Cascade",
+      "Reparent": "Cascade",
+      "Share": "Cascade",
+      "Unshare": "Cascade",
+      "RollupView": "NoCascade"
+    },
+    "AssociatedMenuConfiguration": {
+      "Behavior": "UseCollectionName",
+      "Group": "Details",
+      "Order": 10000
+    },
+    "Lookup": {
+      "@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "SchemaName": "raum_antrag",
+      "DisplayName": {
+        "LocalizedLabels": [
+          {
+            "Label": "Antrag",
+            "LanguageCode": 1033
+          }
+        ]
+      },
+      "Description": {
+        "LocalizedLabels": [
+          {
+            "Label": "",
+            "LanguageCode": 1033
+          }
+        ]
+      },
+      "RequiredLevel": {
+        "Value": "ApplicationRequired",
+        "CanBeChanged": true,
+        "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "method": "POST",
+  "path": "RelationshipDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.OneToManyRelationshipMetadata",
+    "SchemaName": "raum_systemuser_raum_antrag_entschiedenvon",
+    "ReferencedEntity": "systemuser",
+    "ReferencingEntity": "raum_antrag",
+    "CascadeConfiguration": {
+      "Assign": "NoCascade",
+      "Delete": "RemoveLink",
+      "Merge": "NoCascade",
+      "Reparent": "NoCascade",
+      "Share": "NoCascade",
+      "Unshare": "NoCascade",
+      "RollupView": "NoCascade"
+    },
+    "AssociatedMenuConfiguration": {
+      "Behavior": "UseCollectionName",
+      "Group": "Details",
+      "Order": 10000
+    },
+    "Lookup": {
+      "@odata.type": "Microsoft.Dynamics.CRM.LookupAttributeMetadata",
+      "SchemaName": "raum_entschiedenvon",
+      "DisplayName": {
+        "LocalizedLabels": [
+          {
+            "Label": "Entschieden von",
+            "LanguageCode": 1033
+          }
+        ]
+      },
+      "Description": {
+        "LocalizedLabels": [
+          {
+            "Label": "",
+            "LanguageCode": 1033
+          }
+        ]
+      },
+      "RequiredLevel": {
+        "Value": "None",
+        "CanBeChanged": true,
+        "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+      }
+    }
+  }
+}

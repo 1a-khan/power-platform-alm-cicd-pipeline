@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "environmentvariabledefinitions",
+  "body": {
+    "schemaname": "raum_ApproverLeitung",
+    "displayname": "Approver E-Mail Leitung",
+    "type": 100000000,
+    "defaultvalue": "leitung@example.org"
+  }
+}

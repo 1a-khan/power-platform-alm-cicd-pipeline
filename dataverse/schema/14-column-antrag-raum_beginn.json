@@ -1,0 +1,33 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_antrag')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.DateTimeAttributeMetadata",
+    "SchemaName": "raum_beginn",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Beginn",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "ApplicationRequired",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "Format": "DateAndTime",
+    "DateTimeBehavior": {
+      "Value": "TimeZoneIndependent"
+    }
+  }
+}

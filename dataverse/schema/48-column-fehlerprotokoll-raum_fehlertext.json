@@ -1,0 +1,31 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_fehlerprotokoll')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.MemoAttributeMetadata",
+    "SchemaName": "raum_fehlertext",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Fehlertext",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "None",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "MaxLength": 4000,
+    "Format": "TextArea"
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_antrag')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.IntegerAttributeMetadata",
+    "SchemaName": "raum_personenzahl",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Personenzahl",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "ApplicationRequired",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "Format": "None",
+    "MinValue": 1,
+    "MaxValue": 10000
+  }
+}

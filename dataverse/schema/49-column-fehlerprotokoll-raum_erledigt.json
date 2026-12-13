@@ -1,0 +1,55 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_fehlerprotokoll')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.BooleanAttributeMetadata",
+    "SchemaName": "raum_erledigt",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Erledigt",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "None",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "DefaultValue": false,
+    "OptionSet": {
+      "@odata.type": "Microsoft.Dynamics.CRM.BooleanOptionSetMetadata",
+      "TrueOption": {
+        "Value": 1,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Yes",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      "FalseOption": {
+        "Value": 0,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "No",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "environmentvariabledefinitions",
+  "body": {
+    "schemaname": "raum_Personengrenze",
+    "displayname": "Personengrenze Leitung",
+    "type": 100000001,
+    "defaultvalue": "100"
+  }
+}

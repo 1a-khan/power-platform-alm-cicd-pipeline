@@ -1,0 +1,53 @@
+{
+  "method": "POST",
+  "path": "GlobalOptionSetDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.OptionSetMetadata",
+    "Name": "raum_benachrichtigungstyp",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Benachrichtigungstyp",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "IsGlobal": true,
+    "OptionSetType": "Picklist",
+    "Options": [
+      {
+        "Value": 880390000,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Eingangsbestätigung",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390001,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Ergebnis",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      },
+      {
+        "Value": 880390002,
+        "Label": {
+          "LocalizedLabels": [
+            {
+              "Label": "Admin-Info",
+              "LanguageCode": 1033
+            }
+          ]
+        }
+      }
+    ]
+  }
+}

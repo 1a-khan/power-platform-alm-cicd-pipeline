@@ -1,0 +1,31 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_antrag')/Attributes",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.PicklistAttributeMetadata",
+    "SchemaName": "raum_status",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Status",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "RequiredLevel": {
+      "Value": "ApplicationRequired",
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+    },
+    "DefaultFormValue": 880390000,
+    "GlobalOptionSet@odata.bind": "/GlobalOptionSetDefinitions(c94ccdea-38f7-f111-a2d0-e4fb1efa97b2)"
+  }
+}

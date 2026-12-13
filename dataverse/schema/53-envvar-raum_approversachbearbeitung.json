@@ -1,0 +1,10 @@
+{
+  "method": "POST",
+  "path": "environmentvariabledefinitions",
+  "body": {
+    "schemaname": "raum_ApproverSachbearbeitung",
+    "displayname": "Approver E-Mail Sachbearbeitung",
+    "type": 100000000,
+    "defaultvalue": "sachbearbeitung@example.org"
+  }
+}

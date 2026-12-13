@@ -1,0 +1,74 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions",
+  "body": {
+    "@odata.type": "Microsoft.Dynamics.CRM.EntityMetadata",
+    "SchemaName": "raum_fehlerprotokoll",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Fehlerprotokoll",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "DisplayCollectionName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Fehlerprotokolle",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "Description": {
+      "LocalizedLabels": [
+        {
+          "Label": "",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "OwnershipType": "OrganizationOwned",
+    "HasActivities": false,
+    "HasNotes": false,
+    "IsActivity": false,
+    "IsAuditEnabled": {
+      "Value": true,
+      "CanBeChanged": true,
+      "ManagedPropertyLogicalName": "canmodifyauditsettings"
+    },
+    "Attributes": [
+      {
+        "@odata.type": "Microsoft.Dynamics.CRM.StringAttributeMetadata",
+        "SchemaName": "raum_fehlerid",
+        "DisplayName": {
+          "LocalizedLabels": [
+            {
+              "Label": "Fehler-ID",
+              "LanguageCode": 1033
+            }
+          ]
+        },
+        "Description": {
+          "LocalizedLabels": [
+            {
+              "Label": "",
+              "LanguageCode": 1033
+            }
+          ]
+        },
+        "IsPrimaryName": true,
+        "RequiredLevel": {
+          "Value": "None",
+          "CanBeChanged": true,
+          "ManagedPropertyLogicalName": "canmodifyrequirementlevelsettings"
+        },
+        "MaxLength": 100,
+        "FormatName": {
+          "Value": "Text"
+        },
+        "AutoNumberFormat": "ERR-{SEQNUM:6}"
+      }
+    ]
+  }
+}

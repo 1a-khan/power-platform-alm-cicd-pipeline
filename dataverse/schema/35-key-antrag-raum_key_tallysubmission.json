@@ -1,0 +1,18 @@
+{
+  "method": "POST",
+  "path": "EntityDefinitions(LogicalName='raum_antrag')/Keys",
+  "body": {
+    "SchemaName": "raum_key_tallysubmission",
+    "DisplayName": {
+      "LocalizedLabels": [
+        {
+          "Label": "Tally Submission",
+          "LanguageCode": 1033
+        }
+      ]
+    },
+    "KeyAttributes": [
+      "raum_tallysubmissionid"
+    ]
+  }
+}
