@@ -1,0 +1,17 @@
+# Secrets
+.env
+.env.*
+!.env.example
+
+# Interview email (personal data, stays local)
+*.pdf
+
+# Power Platform CLI build output
+bin/
+obj/
+*.zip
+
+# Node / editor / OS
+node_modules/
+.vscode/
+.DS_Store
