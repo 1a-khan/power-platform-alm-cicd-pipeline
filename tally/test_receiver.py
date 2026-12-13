@@ -76,6 +76,11 @@ def fresh(fixture, env, n):
     return p
 
 
+def stored(status, body):
+    """200 with a case number means the Antrag was really stored (Phase C response)."""
+    return status == 200 and isinstance(body, dict) and body.get("status") == "ok" and bool(body.get("vorgangsnummer"))
+
+
 def with_people(p, count):
     field(p, LABEL_PERSONEN)["value"] = count
     return p
@@ -90,10 +95,10 @@ def main():
     tests = [
         (1, "No secret header", "401, no Antrag"),
         (2, "Wrong secret", "401, no Antrag"),
-        (3, "Normal case, 50 people", "200 ok, Team Sachbearbeitung, confirmation mail"),
-        (4, "Leitung case, 150 people", "200 ok, Team Leitung"),
+        (3, "Normal case, 50 people", "200 ok with Vorgangsnummer, Team Sachbearbeitung, confirmation mail"),
+        (4, "Leitung case, 150 people", "200 ok with Vorgangsnummer, Team Leitung"),
         (5, "Same submission twice", "first 200 ok, second 200 duplicate, one Antrag"),
-        (6, "End time before start time", "200 ok, Fehlerprotokoll VALIDIERUNG"),
+        (6, "End time before start time", "200 ok with Vorgangsnummer, Fehlerprotokoll VALIDIERUNG"),
         (7, "Broken field (Personenzahl 'abc')", "500, Fehlerprotokoll SPEICHERN, no Antrag"),
     ]
     if args.list:
@@ -132,21 +137,21 @@ def main():
             check(n, name, s, b, t, s == 401)
         elif n == 3:
             s, b, t = post(url, with_people(fresh(fixture, env, n), 50), secret)
-            check(n, name, s, b, t, s == 200 and isinstance(b, dict) and b.get("status") == "ok")
+            check(n, name, s, b, t, stored(s, b))
         elif n == 4:
             s, b, t = post(url, with_people(fresh(fixture, env, n), 150), secret)
-            check(n, name, s, b, t, s == 200 and isinstance(b, dict) and b.get("status") == "ok")
+            check(n, name, s, b, t, stored(s, b))
         elif n == 5:
             p = with_people(fresh(fixture, env, n), 20)
             s1, b1, t1 = post(url, p, secret)
             s2, b2, t2 = post(url, p, secret)
-            ok = s1 == 200 and s2 == 200 and isinstance(b2, dict) and b2.get("status") == "duplicate"
+            ok = stored(s1, b1) and s2 == 200 and isinstance(b2, dict) and b2.get("status") == "duplicate"
             check(n, name, f"{s1}/{s2}", [b1, b2], t1 + t2, ok)
         elif n == 6:
             p = with_people(fresh(fixture, env, n), 30)
             field(p, LABEL_VON)["value"], field(p, LABEL_BIS)["value"] = "20:00", "18:00"
             s, b, t = post(url, p, secret)
-            check(n, name, s, b, t, s == 200)
+            check(n, name, s, b, t, stored(s, b))
         elif n == 7:
             s, b, t = post(url, with_people(fresh(fixture, env, n), "abc"), secret)
             check(n, name, s, b, t, s == 500)

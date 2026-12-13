@@ -45,14 +45,14 @@ init-staging (managed)  →  then the Tally Staging form (same form.json)
 |---|---|
 | `.github/workflows/export-solution.yml` | Sets version `1.0.0.<run>`, exports from Dev, unpacks into `solution/`, opens a pull request |
 | `.github/workflows/deploy-staging.yml` | Packs the managed solution, imports it into init-staging with the settings file, then deploys the Tally Staging form |
-| `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets are filled in at runtime from GitHub Secrets |
+| `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets and email addresses are placeholders, filled in at runtime from GitHub |
 
 The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `true`.
 
 Needed once before it runs:
 
 - Entra ID app registration with client secret, added as application user in init-demo and init-staging
-- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`
+- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`
 - GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`
 - GitHub environment `staging`
 - Connections (Outlook, Dataverse) in init-staging, their IDs in `deploy/staging.settings.json`

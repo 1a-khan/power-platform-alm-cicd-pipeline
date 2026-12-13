@@ -12,7 +12,7 @@ so each component belongs to the solution.
 | 07–35 | Table Antrag: columns, lookup to User, alternate key on Tally Submission ID |
 | 36–41 | Table Benachrichtigung, parental relationship to Antrag |
 | 42–49 | Table Fehlerprotokoll, relationship to Antrag (delete: remove link) |
-| 50–54 | Environment variables (no secret values) |
+| 50–54 | Environment variables (no secret values; real email addresses replaced by example.org addresses) |
 
 This is a record of how the model was built. The source for deployments is
 the solution in `solution/Raumvergabe/` (exported by the pipeline). Changes

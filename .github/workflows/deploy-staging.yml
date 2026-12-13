@@ -31,16 +31,22 @@ jobs:
           solution-file: out/${{ env.SOLUTION }}_managed.zip
           solution-type: Managed
 
-      # Secret values go into the settings file only at runtime, never into Git
+      # Secrets and personal values go into the settings file only at runtime, never into Git
       - name: Prepare deployment settings
         env:
-          TALLY_SECRET: ${{ secrets.TALLY_WEBHOOK_SECRET_STAGING }}
+          __TALLY_SECRET__: ${{ secrets.TALLY_WEBHOOK_SECRET_STAGING }}
+          __ADMIN_EMAIL__: ${{ vars.STAGING_ADMIN_EMAIL }}
+          __APPROVER_LEITUNG__: ${{ vars.STAGING_APPROVER_LEITUNG }}
+          __APPROVER_SACHBEARBEITUNG__: ${{ vars.STAGING_APPROVER_SACHBEARBEITUNG }}
         run: |
           python3 - <<'PY'
-          import os
+          import os, re, sys
           src = open("deploy/staging.settings.json", encoding="utf-8").read()
-          open("out/staging.settings.json", "w", encoding="utf-8").write(
-              src.replace("__TALLY_SECRET__", os.environ["TALLY_SECRET"]))
+          for name in set(re.findall(r"__[A-Z_]+__", src)):
+              if not os.environ.get(name):
+                  sys.exit(f"Missing value for {name}")
+              src = src.replace(name, os.environ[name])
+          open("out/staging.settings.json", "w", encoding="utf-8").write(src)
           PY
 
       - uses: microsoft/powerplatform-actions/import-solution@v1

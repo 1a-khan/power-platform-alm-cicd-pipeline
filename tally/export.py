@@ -17,7 +17,8 @@ OUT = Path(__file__).with_name("export") / "form.live.json"
 env = load_env()
 form_id = env.get("TALLY_FORM_ID_DEV") or env.get("TALLY_FORM_ID") or sys.exit("TALLY_FORM_ID_DEV is missing in .env (run deploy.py first)")
 form = request(env, "GET", f"/forms/{form_id}")
-for volatile in ("updatedAt", "numberOfSubmissions", "isClosed"):
+# volatile fields and account IDs (the repo is public)
+for volatile in ("updatedAt", "numberOfSubmissions", "isClosed", "id", "createdByUserId", "organizationId", "workspaceId", "folderId"):
     form.pop(volatile, None)
 OUT.parent.mkdir(exist_ok=True)
 OUT.write_text(json.dumps(form, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")

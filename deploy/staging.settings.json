@@ -1,10 +1,25 @@
 {
   "EnvironmentVariables": [
-    { "SchemaName": "raum_Personengrenze", "Value": "100" },
-    { "SchemaName": "raum_AdminEmail", "Value": "sachbearbeitung@example.org" },
-    { "SchemaName": "raum_ApproverLeitung", "Value": "leitung@example.org" },
-    { "SchemaName": "raum_ApproverSachbearbeitung", "Value": "sachbearbeitung@example.org" },
-    { "SchemaName": "raum_TallySecret", "Value": "__TALLY_SECRET__" }
+    {
+      "SchemaName": "raum_Personengrenze",
+      "Value": "100"
+    },
+    {
+      "SchemaName": "raum_AdminEmail",
+      "Value": "__ADMIN_EMAIL__"
+    },
+    {
+      "SchemaName": "raum_ApproverLeitung",
+      "Value": "__APPROVER_LEITUNG__"
+    },
+    {
+      "SchemaName": "raum_ApproverSachbearbeitung",
+      "Value": "__APPROVER_SACHBEARBEITUNG__"
+    },
+    {
+      "SchemaName": "raum_TallySecret",
+      "Value": "__TALLY_SECRET__"
+    }
   ],
   "ConnectionReferences": [
     {
