@@ -34,6 +34,7 @@ HERE = Path(__file__).parent
 FORM_FILE = HERE / "form.json"
 BACKUP_DIR = HERE / "export" / "backups"
 TARGETS = ("dev", "staging")
+DASHBOARD_NAME = "[{label}] Antrag Veranstaltungsraum"  # only in the Tally dashboard, applicants see the form title
 
 
 def form_id_for(env, target):
@@ -56,10 +57,11 @@ def backup(env, target, form_id):
 
 def deploy_form(env, target):
     form = json.loads(FORM_FILE.read_text(encoding="utf-8"))
+    name = DASHBOARD_NAME.format(label=target.upper())
     key, form_id = form_id_for(env, target)
     if form_id:
         backup(env, target, form_id)
-        result = request(env, "PATCH", f"/forms/{form_id}", form)
+        result = request(env, "PATCH", f"/forms/{form_id}", {"name": name, **form})
         print(f"[{target}] Updated form {form_id} ({len(form['blocks'])} blocks)")
     elif os.environ.get("CI"):
         sys.exit(f"[{target}] {key} is not set. Create the form locally once and store its id as a CI variable.")
@@ -67,8 +69,9 @@ def deploy_form(env, target):
         result = request(env, "POST", "/forms", form)
         form_id = result["id"]
         set_env(key, form_id)
+        result = request(env, "PATCH", f"/forms/{form_id}", {"name": name})
         print(f"[{target}] Created form {form_id} and saved {key} in .env")
-    print(f"Status: {result.get('status')}  Edit: https://tally.so/forms/{form_id}/edit  Live: https://tally.so/r/{form_id}")
+    print(f"Name: {result.get('name')}  Status: {result.get('status')}  Edit: https://tally.so/forms/{form_id}/edit  Live: https://tally.so/r/{form_id}")
     return form_id
 
 
