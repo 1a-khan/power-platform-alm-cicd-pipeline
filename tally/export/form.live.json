@@ -1,0 +1,1376 @@
+{
+  "name": "Antrag auf Nutzung eines Veranstaltungsraums",
+  "isNameModifiedByUser": false,
+  "status": "PUBLISHED",
+  "hasDraftBlocks": false,
+  "hasDraftTranslations": false,
+  "createdAt": "2026-12-13T20:00:42.000Z",
+  "index": 0,
+  "settings": {
+    "language": "de",
+    "translationsEnabled": false,
+    "translationLanguages": [],
+    "isClosed": false,
+    "closeMessageTitle": null,
+    "closeMessageDescription": null,
+    "closeTimezone": null,
+    "closeDate": null,
+    "closeTime": null,
+    "submissionsLimit": null,
+    "uniqueSubmissionKey": null,
+    "redirectOnCompletion": null,
+    "hasSelfEmailNotifications": false,
+    "selfEmailTo": null,
+    "selfEmailReplyTo": null,
+    "selfEmailSubject": null,
+    "selfEmailFromName": null,
+    "selfEmailBody": null,
+    "selfEmailSendingDomainId": null,
+    "selfEmailAttachPdf": false,
+    "hasRespondentEmailNotifications": false,
+    "respondentEmailTo": null,
+    "respondentEmailReplyTo": null,
+    "respondentEmailSubject": null,
+    "respondentEmailFromName": null,
+    "respondentEmailBody": null,
+    "respondentEmailSendingDomainId": null,
+    "respondentEmailAttachPdf": false,
+    "hasVerifyEmailNotifications": false,
+    "verifyEmailFromName": null,
+    "verifyEmailSendingDomainId": null,
+    "hasProgressBar": true,
+    "hasPartialSubmissions": false,
+    "pageAutoJump": false,
+    "saveForLater": false,
+    "styles": null,
+    "password": null,
+    "submissionsDataRetentionDuration": null,
+    "submissionsDataRetentionUnit": null,
+    "metaSiteName": null,
+    "metaSiteFaviconUrl": null,
+    "metaTitle": null,
+    "metaDescription": null,
+    "metaImageUrl": null
+  },
+  "blocks": [
+    {
+      "type": "FORM_TITLE",
+      "groupType": "FORM_TITLE",
+      "payload": {
+        "title": "Antrag auf Nutzung eines Veranstaltungsraums",
+        "mentions": [
+          {
+            "uuid": "5d6f6958-40d8-5c24-aa96-3f51943cd183",
+            "field": {
+              "uuid": "6b890bbf-49b6-56d5-889a-4ca9311631d6",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_TEXT",
+              "blockGroupUuid": "6b890bbf-49b6-56d5-889a-4ca9311631d6",
+              "title": "Name"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "d840c24d-8eb9-5594-af92-c4eb3b3c98f7",
+            "field": {
+              "uuid": "fdeee4dc-4717-50f0-9ecb-4112438682ee",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_EMAIL",
+              "blockGroupUuid": "fdeee4dc-4717-50f0-9ecb-4112438682ee",
+              "title": "E-Mail"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "3eaddac8-b279-576b-9ae0-1dc199453b37",
+            "field": {
+              "uuid": "a3cdee24-2cb8-5cf8-ab27-e60128a86b4f",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_PHONE_NUMBER",
+              "blockGroupUuid": "a3cdee24-2cb8-5cf8-ab27-e60128a86b4f",
+              "title": "Telefon"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "790a00a5-0580-5710-acaf-893f373e19d2",
+            "field": {
+              "uuid": "8d224b82-ea57-5293-abd8-48ae09bc32fe",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_TEXT",
+              "blockGroupUuid": "8d224b82-ea57-5293-abd8-48ae09bc32fe",
+              "title": "Organisation (optional)"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "4c42c10c-6ff1-51e3-b798-4a68e019b15d",
+            "field": {
+              "uuid": "3fda5972-8708-5196-bed3-07ad2416b4ef",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_TEXT",
+              "blockGroupUuid": "3fda5972-8708-5196-bed3-07ad2416b4ef",
+              "title": "Titel der Veranstaltung"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "def37f9e-67a2-5680-b86d-8ce4fcdc1b45",
+            "field": {
+              "uuid": "826f52ba-d12e-5abe-a75e-39caa67882e0",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_DATE",
+              "blockGroupUuid": "826f52ba-d12e-5abe-a75e-39caa67882e0",
+              "title": "Datum"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "25a489a5-e80f-5fa6-8099-544e442f8a0e",
+            "field": {
+              "uuid": "34e8c681-0ce4-5ade-ad37-8ef813f198b8",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_TIME",
+              "blockGroupUuid": "34e8c681-0ce4-5ade-ad37-8ef813f198b8",
+              "title": "Uhrzeit von"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "3d15ad08-8b84-547a-80f7-b442fea9a5cf",
+            "field": {
+              "uuid": "2e976b22-ffe9-5a04-8ef3-cda04bc43b17",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_TIME",
+              "blockGroupUuid": "2e976b22-ffe9-5a04-8ef3-cda04bc43b17",
+              "title": "Uhrzeit bis"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "c77fde5d-c223-5042-9aa6-0737dfbfb8a7",
+            "field": {
+              "uuid": "5245cf40-291f-52c2-9fdb-1d08215755c1",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_NUMBER",
+              "blockGroupUuid": "5245cf40-291f-52c2-9fdb-1d08215755c1",
+              "title": "Erwartete Personenzahl"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "4c241595-964a-54e5-8604-f55c4568000b",
+            "field": {
+              "uuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0",
+              "type": "INPUT_FIELD",
+              "questionType": "DROPDOWN_OPTION",
+              "blockGroupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0",
+              "title": "Veranstaltungsart"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "d82bcf7c-ee51-5611-9546-9af0657cfed4",
+            "field": {
+              "uuid": "282f0d35-a94e-5564-89a9-cde7e83681f2",
+              "type": "INPUT_FIELD",
+              "questionType": "MULTIPLE_CHOICE_OPTION",
+              "blockGroupUuid": "282f0d35-a94e-5564-89a9-cde7e83681f2",
+              "title": "Kommerzielle Veranstaltung"
+            },
+            "defaultValue": "–"
+          },
+          {
+            "uuid": "f4328446-0166-59d9-8df8-16a671b13590",
+            "field": {
+              "uuid": "61a7a171-7b69-59da-af76-0408a710d99e",
+              "type": "INPUT_FIELD",
+              "questionType": "INPUT_NUMBER",
+              "blockGroupUuid": "61a7a171-7b69-59da-af76-0408a710d99e",
+              "title": "Eintrittspreis"
+            },
+            "defaultValue": "–"
+          }
+        ],
+        "safeHTMLSchema": [
+          [
+            "Antrag auf Nutzung eines Veranstaltungsraums"
+          ]
+        ]
+      },
+      "uuid": "07f3ed2a-f4d9-5f60-8679-b57fdcc96274",
+      "groupUuid": "26ef6206-8ae7-561a-acbe-2198aa200b89"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Mit diesem Formular beantragen Sie die Nutzung eines Veranstaltungsraums. Pflichtfelder sind markiert. Sie können jederzeit zur vorherigen Seite zurückgehen."
+          ]
+        ]
+      },
+      "uuid": "e0b3141b-ec7c-5a29-b03a-273180a31013",
+      "groupUuid": "651a0009-a79a-521e-baef-c90db5621f0e"
+    },
+    {
+      "type": "HEADING_2",
+      "groupType": "HEADING_2",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "1. Antragsteller:in"
+          ]
+        ]
+      },
+      "uuid": "08241d2a-7409-5f78-b9e3-23761d99ab4e",
+      "groupUuid": "acada536-67e4-5aca-92b9-bbb1e892de4f"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Name"
+          ]
+        ]
+      },
+      "uuid": "cb318664-ee53-533b-8d43-34c1bda04c84",
+      "groupUuid": "f9e5ee1b-0881-58fb-bf8b-324c751e55a4"
+    },
+    {
+      "type": "INPUT_TEXT",
+      "groupType": "INPUT_TEXT",
+      "payload": {
+        "name": "name",
+        "isRequired": true,
+        "placeholder": "Vor- und Nachname"
+      },
+      "uuid": "e9d6aebc-f4ce-5cd5-a09c-39bd8e2bb59b",
+      "groupUuid": "6b890bbf-49b6-56d5-889a-4ca9311631d6"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "E-Mail"
+          ]
+        ]
+      },
+      "uuid": "ce4ac974-38fb-5989-bb5b-58915cb6694e",
+      "groupUuid": "129f3d31-d327-59c5-a79b-03a71ebb70f0"
+    },
+    {
+      "type": "INPUT_EMAIL",
+      "groupType": "INPUT_EMAIL",
+      "payload": {
+        "name": "email",
+        "isRequired": true,
+        "placeholder": "name@beispiel.de"
+      },
+      "uuid": "372be99b-b3b3-5cff-bd29-3be60ac0e251",
+      "groupUuid": "fdeee4dc-4717-50f0-9ecb-4112438682ee"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Telefon"
+          ]
+        ]
+      },
+      "uuid": "c4afc877-1046-53ae-91f1-453b8f27dd60",
+      "groupUuid": "c13fdb3e-44b6-5772-a225-2a5dfa8a8bfa"
+    },
+    {
+      "type": "INPUT_PHONE_NUMBER",
+      "groupType": "INPUT_PHONE_NUMBER",
+      "payload": {
+        "name": "telefon",
+        "isRequired": true,
+        "internationalFormat": true,
+        "defaultCountryCode": "DE"
+      },
+      "uuid": "ec28c529-8ef9-5c29-b166-0093c37c34d5",
+      "groupUuid": "a3cdee24-2cb8-5cf8-ab27-e60128a86b4f"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Organisation (optional)"
+          ]
+        ]
+      },
+      "uuid": "7ccf143e-f53e-5579-be16-e12a0f659b84",
+      "groupUuid": "6a1b86de-af37-5f95-9a9b-b093bb9378ad"
+    },
+    {
+      "type": "INPUT_TEXT",
+      "groupType": "INPUT_TEXT",
+      "payload": {
+        "name": "organisation",
+        "isRequired": false
+      },
+      "uuid": "fd6ff0b2-320d-534e-bbb1-2afa0a748fdb",
+      "groupUuid": "8d224b82-ea57-5293-abd8-48ae09bc32fe"
+    },
+    {
+      "type": "PAGE_BREAK",
+      "groupType": "PAGE_BREAK",
+      "payload": {
+        "index": 1,
+        "isFirst": true,
+        "isLast": false,
+        "isThankYouPage": false,
+        "isQualifiedForThankYouPage": false
+      },
+      "uuid": "9c9b2c5c-2481-5a32-8cd3-1027b9b996c6",
+      "groupUuid": "38af3014-99b3-50d5-9ae1-903fff007821"
+    },
+    {
+      "type": "HEADING_2",
+      "groupType": "HEADING_2",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "2. Veranstaltung"
+          ]
+        ]
+      },
+      "uuid": "d03a37c7-2485-5c43-b05f-b3e671031adb",
+      "groupUuid": "f52c4fa0-ed2c-5012-8e29-2361b5aab9c1"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Titel der Veranstaltung"
+          ]
+        ]
+      },
+      "uuid": "15d982cf-68b6-51ed-836d-32e990e601ba",
+      "groupUuid": "7731f971-6134-51c2-9561-36065ea2e7bc"
+    },
+    {
+      "type": "INPUT_TEXT",
+      "groupType": "INPUT_TEXT",
+      "payload": {
+        "name": "titel",
+        "isRequired": true
+      },
+      "uuid": "4eb429d7-d5f2-5cfa-b1ee-a4c288c33076",
+      "groupUuid": "3fda5972-8708-5196-bed3-07ad2416b4ef"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Datum"
+          ]
+        ]
+      },
+      "uuid": "42e296d6-f7bd-5ebc-8d01-1a77944c005b",
+      "groupUuid": "8f9ce24a-c79c-518d-966f-3f1e8fbfd928"
+    },
+    {
+      "type": "INPUT_DATE",
+      "groupType": "INPUT_DATE",
+      "payload": {
+        "name": "datum",
+        "isRequired": true,
+        "format": "dd.MM.yyyy",
+        "disableDays": [
+          "IN_THE_PAST"
+        ],
+        "startWeekOn": "1"
+      },
+      "uuid": "c6fcb07e-3731-5b26-a553-2f5cea5b617b",
+      "groupUuid": "826f52ba-d12e-5abe-a75e-39caa67882e0"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Uhrzeit von"
+          ]
+        ]
+      },
+      "uuid": "b86ccf0e-7f95-51f9-b339-6b088482ff90",
+      "groupUuid": "38b8e907-59c8-5b62-a9eb-c766570e4f97"
+    },
+    {
+      "type": "INPUT_TIME",
+      "groupType": "INPUT_TIME",
+      "payload": {
+        "name": "uhrzeit_von",
+        "isRequired": true
+      },
+      "uuid": "b6273843-fd7c-5881-ac9e-e757210ba223",
+      "groupUuid": "34e8c681-0ce4-5ade-ad37-8ef813f198b8"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Uhrzeit bis"
+          ]
+        ]
+      },
+      "uuid": "bdece584-6d5a-59a6-b162-00729dd32773",
+      "groupUuid": "66bb0a0c-350a-5c30-a9a5-2bcef554bbfe"
+    },
+    {
+      "type": "INPUT_TIME",
+      "groupType": "INPUT_TIME",
+      "payload": {
+        "name": "uhrzeit_bis",
+        "isRequired": true
+      },
+      "uuid": "af8225bd-dbea-56a1-9a19-13c1e3a67a93",
+      "groupUuid": "2e976b22-ffe9-5a04-8ef3-cda04bc43b17"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "isHidden": true,
+        "safeHTMLSchema": [
+          [
+            "Bitte prüfen:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " Die Endzeit liegt vor der Startzeit."
+          ]
+        ]
+      },
+      "uuid": "4a5edb1d-73cb-50aa-988e-2999a89d171c",
+      "groupUuid": "957b9258-3daa-57dc-9788-35e8ab264276"
+    },
+    {
+      "type": "CONDITIONAL_LOGIC",
+      "groupType": "CONDITIONAL_LOGIC",
+      "payload": {
+        "logicalOperator": "AND",
+        "conditionals": [
+          {
+            "uuid": "600460ae-5402-52a1-91bd-b8fd9fde46ca",
+            "type": "SINGLE",
+            "payload": {
+              "field": {
+                "uuid": "2e976b22-ffe9-5a04-8ef3-cda04bc43b17",
+                "type": "INPUT_FIELD",
+                "questionType": "INPUT_TIME",
+                "blockGroupUuid": "2e976b22-ffe9-5a04-8ef3-cda04bc43b17",
+                "title": "Uhrzeit bis"
+              },
+              "comparison": "IS_BEFORE",
+              "value": {
+                "uuid": "34e8c681-0ce4-5ade-ad37-8ef813f198b8",
+                "type": "INPUT_FIELD",
+                "questionType": "INPUT_TIME",
+                "blockGroupUuid": "34e8c681-0ce4-5ade-ad37-8ef813f198b8",
+                "title": "Uhrzeit von"
+              }
+            }
+          }
+        ],
+        "actions": [
+          {
+            "uuid": "a418aad3-a971-5bd0-a524-988efcfd1d8f",
+            "type": "SHOW_BLOCKS",
+            "payload": {
+              "showBlocks": [
+                "4a5edb1d-73cb-50aa-988e-2999a89d171c"
+              ]
+            }
+          }
+        ]
+      },
+      "uuid": "57f02444-738f-583a-896b-c7f55a40b01f",
+      "groupUuid": "3cf88e1c-8e87-5b33-861c-144f42f5b29f"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Erwartete Personenzahl"
+          ]
+        ]
+      },
+      "uuid": "99e4b54a-34fe-5e7d-90b0-8d29a52a7261",
+      "groupUuid": "db774416-6be5-57de-9ef6-359ee0435769"
+    },
+    {
+      "type": "INPUT_NUMBER",
+      "groupType": "INPUT_NUMBER",
+      "payload": {
+        "name": "personenzahl",
+        "isRequired": true,
+        "hasMinNumber": true,
+        "minNumber": 1,
+        "hasMaxNumber": true,
+        "maxNumber": 10000
+      },
+      "uuid": "14a3f15b-c8a7-5889-9396-9dc78792a75b",
+      "groupUuid": "5245cf40-291f-52c2-9fdb-1d08215755c1"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Veranstaltungsart"
+          ]
+        ]
+      },
+      "uuid": "61b78f5b-928e-5a4e-8caf-60812ab7f909",
+      "groupUuid": "110c7da4-1c83-5329-b5a3-714e9204c885"
+    },
+    {
+      "type": "DROPDOWN_OPTION",
+      "groupType": "DROPDOWN",
+      "payload": {
+        "name": "veranstaltungsart",
+        "index": 0,
+        "isFirst": true,
+        "isLast": false,
+        "isRequired": true,
+        "text": "Vortrag/Lesung"
+      },
+      "uuid": "1fcc6455-dda6-5c37-903f-f79aa5721d05",
+      "groupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0"
+    },
+    {
+      "type": "DROPDOWN_OPTION",
+      "groupType": "DROPDOWN",
+      "payload": {
+        "name": "veranstaltungsart",
+        "index": 1,
+        "isFirst": false,
+        "isLast": false,
+        "isRequired": true,
+        "text": "Workshop/Seminar"
+      },
+      "uuid": "3ef1f284-9617-5962-a3b9-fa1151682d7b",
+      "groupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0"
+    },
+    {
+      "type": "DROPDOWN_OPTION",
+      "groupType": "DROPDOWN",
+      "payload": {
+        "name": "veranstaltungsart",
+        "index": 2,
+        "isFirst": false,
+        "isLast": false,
+        "isRequired": true,
+        "text": "Versammlung/Sitzung"
+      },
+      "uuid": "ee83b082-094c-5367-88de-7712583e89fc",
+      "groupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0"
+    },
+    {
+      "type": "DROPDOWN_OPTION",
+      "groupType": "DROPDOWN",
+      "payload": {
+        "name": "veranstaltungsart",
+        "index": 3,
+        "isFirst": false,
+        "isLast": false,
+        "isRequired": true,
+        "text": "Kulturveranstaltung"
+      },
+      "uuid": "3448594d-a376-5017-9b18-56e17df3ad06",
+      "groupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0"
+    },
+    {
+      "type": "DROPDOWN_OPTION",
+      "groupType": "DROPDOWN",
+      "payload": {
+        "name": "veranstaltungsart",
+        "index": 4,
+        "isFirst": false,
+        "isLast": false,
+        "isRequired": true,
+        "text": "Ausstellung"
+      },
+      "uuid": "aff5d736-1bec-5abf-8b18-189ed939229b",
+      "groupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0"
+    },
+    {
+      "type": "DROPDOWN_OPTION",
+      "groupType": "DROPDOWN",
+      "payload": {
+        "name": "veranstaltungsart",
+        "index": 5,
+        "isFirst": false,
+        "isLast": true,
+        "isRequired": true,
+        "text": "Sonstiges"
+      },
+      "uuid": "e71bb481-096d-52d3-b432-d726b6cba206",
+      "groupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0"
+    },
+    {
+      "type": "PAGE_BREAK",
+      "groupType": "PAGE_BREAK",
+      "payload": {
+        "index": 2,
+        "isFirst": false,
+        "isLast": false,
+        "isThankYouPage": false,
+        "isQualifiedForThankYouPage": false
+      },
+      "uuid": "142ee88a-133a-5c03-967b-d42fe8a85599",
+      "groupUuid": "00e3dd7c-4670-5160-ba1f-e31a76365cc1"
+    },
+    {
+      "type": "HEADING_2",
+      "groupType": "HEADING_2",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "3. Zusatzangaben"
+          ]
+        ]
+      },
+      "uuid": "1b2eeaef-a6be-541a-878d-0321db3ed901",
+      "groupUuid": "f1af3fc7-3b8a-5301-905c-ad367f8ecebf"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Kommerzielle Veranstaltung"
+          ]
+        ]
+      },
+      "uuid": "eec1fc1f-fa34-50a7-8bf6-4f6e688b90bf",
+      "groupUuid": "38058dda-12da-536b-a40e-9c974e2936fd"
+    },
+    {
+      "type": "MULTIPLE_CHOICE_OPTION",
+      "groupType": "MULTIPLE_CHOICE",
+      "payload": {
+        "name": "kommerziell",
+        "index": 0,
+        "isFirst": true,
+        "isLast": false,
+        "isRequired": true,
+        "text": "Ja"
+      },
+      "uuid": "a8e49c00-c5e9-5ddb-bc79-dc3ca0fc2298",
+      "groupUuid": "282f0d35-a94e-5564-89a9-cde7e83681f2"
+    },
+    {
+      "type": "MULTIPLE_CHOICE_OPTION",
+      "groupType": "MULTIPLE_CHOICE",
+      "payload": {
+        "name": "kommerziell",
+        "index": 1,
+        "isFirst": false,
+        "isLast": true,
+        "isRequired": true,
+        "text": "Nein"
+      },
+      "uuid": "85ddcafc-ef46-52d4-a305-8f1b9b953474",
+      "groupUuid": "282f0d35-a94e-5564-89a9-cde7e83681f2"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "isHidden": true,
+        "safeHTMLSchema": [
+          [
+            "Eintrittspreis"
+          ]
+        ]
+      },
+      "uuid": "728fe4d5-cff6-56fa-9615-47fdfc8e0a11",
+      "groupUuid": "3412b1ed-ab4d-5be1-8ec9-bf038c791038"
+    },
+    {
+      "type": "INPUT_NUMBER",
+      "groupType": "INPUT_NUMBER",
+      "payload": {
+        "name": "eintrittspreis",
+        "isRequired": true,
+        "hasMinNumber": true,
+        "minNumber": 0,
+        "format": "EURO",
+        "decimalSeparator": ",",
+        "thousandsSeparator": ".",
+        "isHidden": true
+      },
+      "uuid": "24777f91-7a48-57e0-a805-b1c222381323",
+      "groupUuid": "61a7a171-7b69-59da-af76-0408a710d99e"
+    },
+    {
+      "type": "CONDITIONAL_LOGIC",
+      "groupType": "CONDITIONAL_LOGIC",
+      "payload": {
+        "logicalOperator": "AND",
+        "conditionals": [
+          {
+            "uuid": "a3a259fd-0f3c-59ae-9b4c-2259d487d656",
+            "type": "SINGLE",
+            "payload": {
+              "field": {
+                "uuid": "282f0d35-a94e-5564-89a9-cde7e83681f2",
+                "type": "INPUT_FIELD",
+                "questionType": "MULTIPLE_CHOICE_OPTION",
+                "blockGroupUuid": "282f0d35-a94e-5564-89a9-cde7e83681f2",
+                "title": "Kommerzielle Veranstaltung"
+              },
+              "comparison": "IS",
+              "value": "a8e49c00-c5e9-5ddb-bc79-dc3ca0fc2298"
+            }
+          }
+        ],
+        "actions": [
+          {
+            "uuid": "cb10e63d-3884-5810-a1c5-82edc5a0abad",
+            "type": "SHOW_BLOCKS",
+            "payload": {
+              "showBlocks": [
+                "728fe4d5-cff6-56fa-9615-47fdfc8e0a11",
+                "24777f91-7a48-57e0-a805-b1c222381323"
+              ]
+            }
+          }
+        ]
+      },
+      "uuid": "7ab3023e-d2ec-5870-92f3-75fe88872cfc",
+      "groupUuid": "989b178a-0a56-500d-b232-34f9c8e83bd1"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Programm (optional)"
+          ]
+        ]
+      },
+      "uuid": "31600885-ef88-5e04-a9d9-933cad236757",
+      "groupUuid": "a4378437-5202-52b1-9dbd-4d2176515cd7"
+    },
+    {
+      "type": "FILE_UPLOAD",
+      "groupType": "FILE_UPLOAD",
+      "payload": {
+        "name": "programm",
+        "isRequired": false,
+        "hasMultipleFiles": false,
+        "hasMaxFileSize": true,
+        "maxFileSize": 10,
+        "maxFileSizeUnit": "MB",
+        "allowedFiles": {
+          "application/*": [
+            ".pdf",
+            ".doc",
+            ".docx",
+            ".odt"
+          ],
+          "image/*": [
+            ".jpg",
+            ".jpeg",
+            ".png"
+          ]
+        }
+      },
+      "uuid": "fcefc7a7-78f4-5e3c-bf97-1b998226f5f8",
+      "groupUuid": "c05d8cb9-6da3-5249-9e01-6e18c0cc6c1b"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Datenschutzhinweis (Art. 13 DSGVO, Demo)",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            "",
+            [
+              [
+                "tag",
+                "br"
+              ]
+            ]
+          ],
+          [
+            "Verantwortlich: Musterbehörde, Raumvergabe (fiktiv). Zweck: Bearbeitung Ihres Antrags auf Raumnutzung. Rechtsgrundlage: Art. 6 Abs. 1 lit. e DSGVO. Speicherdauer: bis 6 Monate nach der Veranstaltung, danach Löschung. Sie haben das Recht auf Auskunft, Berichtigung, Löschung, Einschränkung und Beschwerde bei der Aufsichtsbehörde."
+          ]
+        ]
+      },
+      "uuid": "3026ac53-1cda-564c-9e30-6a888655fe53",
+      "groupUuid": "61b54f18-fb8e-5177-95ba-4765f27317d2"
+    },
+    {
+      "type": "TITLE",
+      "groupType": "QUESTION",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Datenschutz"
+          ]
+        ]
+      },
+      "uuid": "f19d4463-18b3-534c-bf78-5a7b5a648410",
+      "groupUuid": "40fd2440-9bd4-5017-926d-fdaeee05f8c2"
+    },
+    {
+      "type": "CHECKBOX",
+      "groupType": "CHECKBOXES",
+      "payload": {
+        "name": "datenschutz",
+        "index": 0,
+        "isFirst": true,
+        "isLast": true,
+        "isRequired": true,
+        "text": "Ich habe den Datenschutzhinweis zur Kenntnis genommen."
+      },
+      "uuid": "da6650c8-5b47-5f0a-8a03-871b75a9db89",
+      "groupUuid": "a60b3704-f7f0-5a87-8573-4a9130c63ca5"
+    },
+    {
+      "type": "PAGE_BREAK",
+      "groupType": "PAGE_BREAK",
+      "payload": {
+        "index": 3,
+        "isFirst": false,
+        "isLast": true,
+        "isThankYouPage": false,
+        "isQualifiedForThankYouPage": false
+      },
+      "uuid": "a68625ea-540a-546f-a272-123a04567e88",
+      "groupUuid": "57a051fa-34ec-563d-95bf-8120e5458007"
+    },
+    {
+      "type": "HEADING_2",
+      "groupType": "HEADING_2",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "4. Zusammenfassung"
+          ]
+        ]
+      },
+      "uuid": "282f2be6-396f-57ce-b070-88e62204a101",
+      "groupUuid": "c02dde65-603d-5ad0-8ec2-b869d63d04e5"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Bitte prüfen Sie Ihre Angaben. Über „Zurück“ können Sie sie ändern."
+          ]
+        ]
+      },
+      "uuid": "75bcce38-43c5-53e9-94be-129838d67235",
+      "groupUuid": "1ec74662-03c5-5bb6-a990-18d587c4b828"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Name:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Name",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "5d6f6958-40d8-5c24-aa96-3f51943cd183"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "80c4fc0a-e0e6-50a3-b5e1-15c10970ad32",
+      "groupUuid": "6f345495-c710-5deb-90c8-9ef5833f06d0"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "E-Mail:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@E-Mail",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "d840c24d-8eb9-5594-af92-c4eb3b3c98f7"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "0ad2af29-d830-5ab5-a594-4e5ef42e8997",
+      "groupUuid": "89630b34-14fe-55c1-bb45-1732a619db0d"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Telefon:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Telefon",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "3eaddac8-b279-576b-9ae0-1dc199453b37"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "5707d5a8-65a4-576e-97f7-52b6fbcf7d74",
+      "groupUuid": "39201bbb-6844-51da-8b82-532ec6b6c579"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Organisation:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Organisation (optional)",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "790a00a5-0580-5710-acaf-893f373e19d2"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "96b75690-1c26-58a0-8815-9453b5750b42",
+      "groupUuid": "71e9c5e6-19b2-5f2c-a86e-9c47c4b71f16"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Titel:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Titel der Veranstaltung",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "4c42c10c-6ff1-51e3-b798-4a68e019b15d"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "9a30a1fc-3439-5715-ac22-695602999a8f",
+      "groupUuid": "3ecd879a-b77d-5780-a0f5-7ed44e9d765d"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Datum:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Datum",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "def37f9e-67a2-5680-b86d-8ce4fcdc1b45"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "496455b9-7b9c-52bb-a5d6-145a42df6825",
+      "groupUuid": "cdc10485-c163-5c62-bc4c-e3185dd31d7d"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Uhrzeit von:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Uhrzeit von",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "25a489a5-e80f-5fa6-8099-544e442f8a0e"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "136db221-e914-52ec-9a53-fa27bb2432eb",
+      "groupUuid": "a1c7e482-94c0-57e1-8b90-8a1b06ffaaf2"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Uhrzeit bis:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Uhrzeit bis",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "3d15ad08-8b84-547a-80f7-b442fea9a5cf"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "a3895dbb-6359-588f-a664-29f166d4cff0",
+      "groupUuid": "5f4326a6-c89a-5d71-af8b-ed18d482dfa4"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Personenzahl:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Erwartete Personenzahl",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "c77fde5d-c223-5042-9aa6-0737dfbfb8a7"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "fe4ef6fd-7670-5861-987c-a64aab020a14",
+      "groupUuid": "46051750-b4f9-52b0-99ce-87482e71da9a"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Veranstaltungsart:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Veranstaltungsart",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "4c241595-964a-54e5-8604-f55c4568000b"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "8993567f-1af7-534c-9b12-fae99168c6ab",
+      "groupUuid": "4c04f915-5e38-5881-9e93-1cf67170a0e3"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Kommerziell:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Kommerzielle Veranstaltung",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "d82bcf7c-ee51-5611-9546-9af0657cfed4"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "d45a24e3-83fb-5654-93c7-30aab15ee7a5",
+      "groupUuid": "492db6e3-8aba-57f3-a482-ee3faee7e4f7"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Eintrittspreis:",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            " "
+          ],
+          [
+            "@Eintrittspreis",
+            [
+              [
+                "tag",
+                "span"
+              ],
+              [
+                "mention",
+                "f4328446-0166-59d9-8df8-16a671b13590"
+              ]
+            ]
+          ]
+        ]
+      },
+      "uuid": "d28705dc-3172-5b3a-8eb5-a2f670c1e4ac",
+      "groupUuid": "bafab8f3-6731-570d-8334-7736a681789c"
+    },
+    {
+      "type": "PAGE_BREAK",
+      "groupType": "PAGE_BREAK",
+      "payload": {
+        "index": 4,
+        "isFirst": false,
+        "isLast": false,
+        "isThankYouPage": true,
+        "isQualifiedForThankYouPage": false
+      },
+      "uuid": "530fdc07-7d30-5ec3-a389-a5ba89773fbc",
+      "groupUuid": "825551b6-1d7e-582a-9a6d-8e2126b72d62"
+    },
+    {
+      "type": "TEXT",
+      "groupType": "TEXT",
+      "payload": {
+        "safeHTMLSchema": [
+          [
+            "Vielen Dank, Ihr Antrag ist eingegangen.",
+            [
+              [
+                "font-weight",
+                "bold"
+              ]
+            ]
+          ],
+          [
+            "",
+            [
+              [
+                "tag",
+                "br"
+              ]
+            ]
+          ],
+          [
+            "Sie erhalten in Kürze eine Eingangsbestätigung mit Ihrer Vorgangsnummer per E-Mail."
+          ]
+        ]
+      },
+      "uuid": "609e2b2d-be45-5ee6-b808-c337ed281ef5",
+      "groupUuid": "0e1cf6a5-69e2-57a7-aac5-429e0d6bf445"
+    }
+  ]
+}
