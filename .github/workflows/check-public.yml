@@ -1,0 +1,13 @@
+# The repo is public: every push and pull request is checked for confidential data.
+name: Check for confidential data
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/check_public.py

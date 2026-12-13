@@ -58,3 +58,14 @@ Needed once before it runs:
 - Connections (Outlook, Dataverse) in init-staging, their IDs in `deploy/staging.settings.json`
 - After the first import: flows switched on, Staging form webhook set to the Staging flow URL
 
+## Public repo: no confidential data
+
+This repo is public. Secrets, real email addresses, tenant and environment IDs stay out of it:
+
+| Safeguard | What it does |
+|---|---|
+| `.env`, `.gitignore` | Keys, webhook URLs, secrets and local notes never get committed |
+| `deploy/staging.settings.json` | Contains placeholders; the pipeline fills them in from GitHub variables and secrets |
+| `tools/sanitize_solution.py` | Runs after every solution export. Power Automate caches environment variable values inside the flow definition; this blanks the Tally secret and email addresses before they reach Git |
+| `tools/check_public.py` | Fails on email addresses, environment URLs, signed trigger URLs and API keys. Runs in the export workflow and on every push |
+

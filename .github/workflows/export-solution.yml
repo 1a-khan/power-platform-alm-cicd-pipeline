@@ -64,6 +64,14 @@ jobs:
           solution-type: Both
           overwrite-files: true
 
+      # The repo is public: blank cached environment variable values (Tally secret,
+      # real email addresses) in the flow definitions, then stop if anything
+      # confidential is left
+      - name: Remove confidential values
+        run: |
+          python3 tools/sanitize_solution.py solution/${{ env.SOLUTION }}
+          python3 tools/check_public.py solution/
+
       # Changes go in as a pull request, so they are reviewed before Staging
       - name: Create pull request
         env:
