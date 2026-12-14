@@ -1,0 +1,696 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_c2204"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "raum_RaumvergabeOutlook"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "Tally Secret (raum_TallySecret)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_TallySecret"
+          }
+        },
+        "Personengrenze Leitung (raum_Personengrenze)": {
+          "defaultValue": 0,
+          "type": "Int",
+          "metadata": {
+            "schemaName": "raum_Personengrenze"
+          }
+        },
+        "Approver E-Mail Leitung (raum_ApproverLeitung)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_ApproverLeitung"
+          }
+        },
+        "Approver E-Mail Sachbearbeitung (raum_ApproverSachbearbeitung)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_ApproverSachbearbeitung"
+          }
+        },
+        "Entscheidung URL (raum_EntscheidungUrl)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_EntscheidungUrl"
+          }
+        },
+        "Backoffice URL (raum_BackofficeUrl)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_BackofficeUrl"
+          }
+        },
+        "Admin E-Mail (raum_AdminEmail)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_AdminEmail"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "2adebed4-1517-4be0-9b59-3d48f6c736c4"
+          },
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "triggerAuthenticationType": "All",
+            "schema": {
+              "type": "object",
+              "properties": {
+                "eventId": {
+                  "type": "string"
+                },
+                "eventType": {
+                  "type": "string"
+                },
+                "createdAt": {
+                  "type": "string"
+                },
+                "data": {
+                  "type": "object",
+                  "properties": {
+                    "submissionId": {
+                      "type": "string"
+                    },
+                    "responseId": {
+                      "type": "string"
+                    },
+                    "formId": {
+                      "type": "string"
+                    },
+                    "createdAt": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "array"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "actions": {
+        "Condition": {
+          "actions": {},
+          "runAfter": {},
+          "else": {
+            "actions": {
+              "Antwort_401_Unauthorized": {
+                "type": "Response",
+                "kind": "Http",
+                "inputs": {
+                  "statusCode": 401,
+                  "headers": {
+                    "Content-Type": "application/json"
+                  },
+                  "body": {
+                    "status": "unauthorized"
+                  }
+                }
+              },
+              "Terminate": {
+                "runAfter": {
+                  "Antwort_401_Unauthorized": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Cancelled"
+                }
+              }
+            }
+          },
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@coalesce(triggerOutputs()?['headers']?['X-Tally-Secret'], triggerOutputs()?['headers']?['x-tally-secret'], '')",
+                  "@parameters('Tally Secret (raum_TallySecret)')"
+                ]
+              }
+            ]
+          },
+          "type": "If"
+        },
+        "Speichern": {
+          "actions": {
+            "Felder_XML": {
+              "type": "Compose",
+              "inputs": "@xml(json(concat('{\"r\":{\"f\":', string(triggerBody()?['data']?['fields']), '}}')))"
+            },
+            "Auswahlwerte": {
+              "runAfter": {
+                "Felder_XML": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": {
+                "1fcc6455-dda6-5c37-903f-f79aa5721d05": 880390000,
+                "3ef1f284-9617-5962-a3b9-fa1151682d7b": 880390001,
+                "ee83b082-094c-5367-88de-7712583e89fc": 880390002,
+                "3448594d-a376-5017-9b18-56e17df3ad06": 880390003,
+                "aff5d736-1bec-5abf-8b18-189ed939229b": 880390004,
+                "e71bb481-096d-52d3-b432-d726b6cba206": 880390005
+              }
+            },
+            "Beginn": {
+              "runAfter": {
+                "Auswahlwerte": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@concat(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"datum\"]/value)'), 'T', xpath(outputs('Felder_XML'), 'string(/r/f[label=\"uhrzeit_von\"]/value)'), ':00')"
+            },
+            "Ende": {
+              "runAfter": {
+                "Beginn": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@concat(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"datum\"]/value)'), 'T', xpath(outputs('Felder_XML'), 'string(/r/f[label=\"uhrzeit_bis\"]/value)'), ':00')"
+            },
+            "Duplikat_suchen": {
+              "runAfter": {
+                "Ende": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_antrags",
+                  "$select": "raum_antragid",
+                  "$filter": "raum_tallysubmissionid eq '@{triggerBody()?['data']?['submissionId']}'",
+                  "$top": 1
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            },
+            "Schon_vorhanden": {
+              "actions": {
+                "Antwort_Duplikat": {
+                  "type": "Response",
+                  "kind": "Http",
+                  "inputs": {
+                    "statusCode": 200,
+                    "headers": {
+                      "Content-Type": "application/json"
+                    },
+                    "body": {
+                      "status": "duplicate"
+                    }
+                  }
+                },
+                "Beenden_Duplikat": {
+                  "runAfter": {
+                    "Antwort_Duplikat": [
+                      "Succeeded"
+                    ]
+                  },
+                  "type": "Terminate",
+                  "inputs": {
+                    "runStatus": "Succeeded"
+                  }
+                }
+              },
+              "runAfter": {
+                "Duplikat_suchen": [
+                  "Succeeded"
+                ]
+              },
+              "else": {
+                "actions": {}
+              },
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@length(outputs('Duplikat_suchen')?['body/value'])",
+                      0
+                    ]
+                  }
+                ]
+              },
+              "type": "If"
+            },
+            "Antrag_anlegen": {
+              "runAfter": {
+                "Schon_vorhanden": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_antrags",
+                  "item/raum_beginn": "@outputs('Beginn')",
+                  "item/raum_datenschutzbestaetigtam": "@triggerBody()?['data']?['createdAt']",
+                  "item/raum_email": "@xpath(outputs('Felder_XML'), 'string(/r/f[label=\"email\"]/value)')",
+                  "item/raum_ende": "@outputs('Ende')",
+                  "item/raum_antragstellername": "@xpath(outputs('Felder_XML'), 'string(/r/f[label=\"name\"]/value)')",
+                  "item/raum_personenzahl": "@int(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"personenzahl\"]/value)'))",
+                  "item/raum_status": 880390000,
+                  "item/raum_tallysubmissionid": "@triggerBody()?['data']?['submissionId']",
+                  "item/raum_telefon": "@xpath(outputs('Felder_XML'), 'string(/r/f[label=\"telefon\"]/value)')",
+                  "item/raum_titel": "@xpath(outputs('Felder_XML'), 'string(/r/f[label=\"titel\"]/value)')",
+                  "item/raum_veranstaltungsart": "@outputs('Auswahlwerte')?[xpath(outputs('Felder_XML'), 'string(/r/f[label=\"veranstaltungsart\"]/value)')]",
+                  "item/raum_benachrichtigungsstatus": 880390000,
+                  "item/raum_datenschutzversion": "v1-2026-12",
+                  "item/raum_eintrittspreis": "@if(empty(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"eintrittspreis\"]/value)')), null, float(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"eintrittspreis\"]/value)')))",
+                  "item/raum_kommerziell": "@equals(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"kommerziell\"]/value)'), 'a8e49c00-c5e9-5ddb-bc79-dc3ca0fc2298')",
+                  "item/raum_loeschdatum": "@addToTime(outputs('Ende'), 6, 'Month', 'yyyy-MM-dd')",
+                  "item/raum_organisation": "@xpath(outputs('Felder_XML'), 'string(/r/f[label=\"organisation\"]/value)')"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Condition": [
+              "Succeeded"
+            ]
+          },
+          "type": "Scope"
+        },
+        "Antwort_an_Tally": {
+          "runAfter": {
+            "Speichern": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "headers": {
+              "Content-Type": "application/json"
+            },
+            "body": {
+              "status": "ok",
+              "vorgangsnummer": "@{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}"
+            }
+          }
+        },
+        "Speichern_Fehler": {
+          "actions": {
+            "Fehler_finden": {
+              "type": "Query",
+              "inputs": {
+                "from": "@result('Speichern')",
+                "where": "@equals(item()?['status'], 'Failed')"
+              }
+            },
+            "Fehler_protokollieren": {
+              "runAfter": {
+                "Fehler_finden": [
+                  "Succeeded"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_fehlerprotokolls",
+                  "item/raum_flow": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/raum_zeitpunkt": "@utcNow()",
+                  "item/raum_fehlercode": "SPEICHERN",
+                  "item/raum_fehlertext": "@{coalesce(first(body('Fehler_finden'))?['error']?['message'], first(body('Fehler_finden'))?['outputs']?['body']?['error']?['message'], string(first(body('Fehler_finden'))?['outputs']?['body']), 'unbekannt')}",
+                  "item/raum_flowrunlink": "@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            },
+            "Antwort_500": {
+              "runAfter": {
+                "Fehler_protokollieren": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              },
+              "type": "Response",
+              "kind": "Http",
+              "inputs": {
+                "statusCode": 500,
+                "headers": {
+                  "Content-Type": "application/json"
+                },
+                "body": {
+                  "status": "error"
+                }
+              }
+            }
+          },
+          "runAfter": {
+            "Speichern": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope"
+        },
+        "Verarbeiten": {
+          "runAfter": {
+            "Antwort_an_Tally": [
+              "Succeeded"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "Zeiten_gueltig": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "greater": [
+                      "@ticks(outputs('Ende'))",
+                      "@ticks(outputs('Beginn'))"
+                    ]
+                  }
+                ]
+              },
+              "actions": {},
+              "else": {
+                "actions": {
+                  "Fehler_Validierung": {
+                    "type": "OpenApiConnection",
+                    "inputs": {
+                      "parameters": {
+                        "entityName": "raum_fehlerprotokolls",
+                        "item/raum_zeitpunkt": "@utcNow()",
+                        "item/raum_antrag@odata.bind": "/raum_antrags(@{outputs('Antrag_anlegen')?['body/raum_antragid']})",
+                        "item/raum_flow": "@{workflow()?['tags']?['flowDisplayName']}",
+                        "item/raum_flowrunlink": "@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])}",
+                        "item/raum_fehlercode": "VALIDIERUNG",
+                        "item/raum_fehlertext": "Ende liegt nicht nach Beginn"
+                      },
+                      "host": {
+                        "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                        "operationId": "CreateRecord",
+                        "connectionName": "shared_commondataserviceforapps"
+                      }
+                    }
+                  }
+                }
+              }
+            },
+            "Ist_Leitung": {
+              "runAfter": {
+                "Zeiten_gueltig": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@greater(int(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"personenzahl\"]/value)')), int(parameters('Personengrenze Leitung (raum_Personengrenze)')))"
+            },
+            "Team_suchen": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "teams",
+                  "$select": "teamid",
+                  "$filter": "name eq '@{if(outputs('Ist_Leitung'), 'Team Leitung', 'Team Sachbearbeitung')}'",
+                  "$top": 1
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "ListRecords",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Ist_Leitung": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Zuweisen": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_antrags",
+                  "recordId": "@outputs('Antrag_anlegen')?['body/raum_antragid']",
+                  "item/ownerid@odata.bind": "/teams(@{first(outputs('Team_suchen')?['body/value'])?['teamid']})",
+                  "item/raum_zustaendigkeit": "@if(outputs('Ist_Leitung'), 880390001, 880390000)",
+                  "item/raum_status": 880390001
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Team_suchen": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Mailfehler_Demo": {
+              "runAfter": {
+                "Zuweisen": [
+                  "Succeeded"
+                ]
+              },
+              "type": "Compose",
+              "inputs": "@contains(toLower(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"titel\"]/value)')), '#mailfehler')"
+            },
+            "Eingangsbestaetigung": {
+              "type": "Workflow",
+              "inputs": {
+                "host": {
+                  "workflowReferenceName": "a494d9c7-7af7-f111-a2d0-e4fb1efa97b2"
+                },
+                "body": {
+                  "text": "@{outputs('Antrag_anlegen')?['body/raum_antragid']}",
+                  "number": 880390000,
+                  "email": "@{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"email\"]/value)')}",
+                  "text_1": "Eingangsbestätigung Ihres Antrags @{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}",
+                  "text_2": "<p>Guten Tag @{replace(replace(replace(string(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"name\"]/value)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')},</p><p>vielen Dank für Ihren Antrag auf Nutzung eines Veranstaltungsraums. Ihre Vorgangsnummer lautet <b>@{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}</b>.</p><p><b>Veranstaltung:</b> @{replace(replace(replace(string(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"titel\"]/value)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}<br><b>Datum:</b> @{formatDateTime(outputs('Beginn'), 'dd.MM.yyyy')}, @{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"uhrzeit_von\"]/value)')} – @{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"uhrzeit_bis\"]/value)')} Uhr<br><b>Personenzahl:</b> @{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"personenzahl\"]/value)')}</p><p>Wir prüfen Ihren Antrag und informieren Sie über die Entscheidung.</p><p>Mit freundlichen Grüßen<br>Raumvergabe (Demo)</p>",
+                  "boolean": "@outputs('Mailfehler_Demo')"
+                }
+              },
+              "runAfter": {
+                "Mailfehler_Demo": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Leitung": {
+              "runAfter": {
+                "Eingangsbestaetigung": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@outputs('Ist_Leitung')",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Neuer_Token": {
+                  "type": "Compose",
+                  "inputs": "@guid()"
+                },
+                "Token_speichern": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "raum_antrags",
+                      "recordId": "@outputs('Antrag_anlegen')?['body/raum_antragid']",
+                      "item/raum_entscheidungstoken": "@outputs('Neuer_Token')",
+                      "item/raum_tokengueltigbis": "@addDays(utcNow(), 7)",
+                      "item/raum_tokenbenutzt": false
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  },
+                  "runAfter": {
+                    "Neuer_Token": [
+                      "Succeeded"
+                    ]
+                  }
+                },
+                "Entscheidungsanfrage": {
+                  "type": "Workflow",
+                  "inputs": {
+                    "host": {
+                      "workflowReferenceName": "a494d9c7-7af7-f111-a2d0-e4fb1efa97b2"
+                    },
+                    "body": {
+                      "text": "@{outputs('Antrag_anlegen')?['body/raum_antragid']}",
+                      "number": 880390003,
+                      "email": "@{parameters('Approver E-Mail Leitung (raum_ApproverLeitung)')}",
+                      "text_1": "Freigabe erforderlich: Antrag @{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}",
+                      "text_2": "<p>Guten Tag,</p><p>ein Antrag benötigt Ihre Entscheidung.</p><p><b>Vorgang:</b> @{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}<br><b>Veranstaltung:</b> @{replace(replace(replace(string(xpath(outputs('Felder_XML'), 'string(/r/f[label=\"titel\"]/value)')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}<br><b>Datum:</b> @{formatDateTime(outputs('Beginn'), 'dd.MM.yyyy')}, @{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"uhrzeit_von\"]/value)')} – @{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"uhrzeit_bis\"]/value)')} Uhr<br><b>Personenzahl:</b> @{xpath(outputs('Felder_XML'), 'string(/r/f[label=\"personenzahl\"]/value)')}</p><p><a href=\"@{parameters('Entscheidung URL (raum_EntscheidungUrl)')}&amp;token=@{outputs('Neuer_Token')}\" style=\"display:inline-block;padding:10px 18px;background:#0b5cad;color:#ffffff;text-decoration:none;border-radius:4px\">Antrag prüfen und entscheiden</a></p><p>Der Link ist 7 Tage gültig und kann einmal verwendet werden.</p><p>Raumvergabe (Demo)</p>",
+                      "boolean": false
+                    }
+                  },
+                  "runAfter": {
+                    "Token_speichern": [
+                      "Succeeded"
+                    ]
+                  }
+                }
+              },
+              "else": {
+                "actions": {
+                  "Info_Sachbearbeitung": {
+                    "type": "Workflow",
+                    "inputs": {
+                      "host": {
+                        "workflowReferenceName": "a494d9c7-7af7-f111-a2d0-e4fb1efa97b2"
+                      },
+                      "body": {
+                        "text": "@{outputs('Antrag_anlegen')?['body/raum_antragid']}",
+                        "number": 880390002,
+                        "email": "@{parameters('Approver E-Mail Sachbearbeitung (raum_ApproverSachbearbeitung)')}",
+                        "text_1": "Neuer Antrag @{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}",
+                        "text_2": "<p>Guten Tag,</p><p>ein neuer Antrag (<b>@{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}</b>) liegt im Backoffice zur Entscheidung bereit.</p><p><a href=\"@{parameters('Backoffice URL (raum_BackofficeUrl)')}\">Backoffice öffnen</a></p><p>Raumvergabe (Demo)</p>",
+                        "boolean": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "Verarbeiten_Fehler": {
+          "runAfter": {
+            "Verarbeiten": [
+              "Failed",
+              "TimedOut"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "Fehler_finden_V": {
+              "type": "Query",
+              "inputs": {
+                "from": "@result('Verarbeiten')",
+                "where": "@equals(item()?['status'], 'Failed')"
+              }
+            },
+            "Fehler_protokollieren_V": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_fehlerprotokolls",
+                  "item/raum_zeitpunkt": "@utcNow()",
+                  "item/raum_antrag@odata.bind": "/raum_antrags(@{outputs('Antrag_anlegen')?['body/raum_antragid']})",
+                  "item/raum_flow": "@{workflow()?['tags']?['flowDisplayName']}",
+                  "item/raum_flowrunlink": "@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])}",
+                  "item/raum_fehlercode": "VERARBEITUNG",
+                  "item/raum_fehlertext": "@{coalesce(first(body('Fehler_finden_V'))?['error']?['message'], string(first(body('Fehler_finden_V'))?['outputs']?['body']), 'Verarbeitung fehlgeschlagen')}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Fehler_finden_V": [
+                  "Succeeded",
+                  "Failed"
+                ]
+              }
+            },
+            "Admin_informieren_V": {
+              "runAfter": {
+                "Fehler_protokollieren_V": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              },
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "@{parameters('Admin E-Mail (raum_AdminEmail)')}",
+                  "emailMessage/Subject": "Verarbeitung fehlgeschlagen @{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']}",
+                  "emailMessage/Body": "<p>Die Verarbeitung von Antrag @{outputs('Antrag_anlegen')?['body/raum_vorgangsnummer']} ist fehlgeschlagen.</p><p><a href=\"@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])}\">Flow-Lauf öffnen</a></p><p>Siehe Backoffice, Ansicht Offene Fehler.</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "operationId": "SendEmailV2",
+                  "connectionName": "shared_office365"
+                }
+              }
+            }
+          }
+        }
+      },
+      "outputs": {}
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

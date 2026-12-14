@@ -1,0 +1,206 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_c2204"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      },
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "raum_RaumvergabeOutlook"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Admin E-Mail (raum_AdminEmail)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_AdminEmail"
+          }
+        },
+        "Backoffice URL (raum_BackofficeUrl)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_BackofficeUrl"
+          }
+        }
+      },
+      "outputs": {},
+      "triggers": {
+        "Taeglich": {
+          "type": "Recurrence",
+          "recurrence": {
+            "frequency": "Day",
+            "interval": 1,
+            "timeZone": "W. Europe Standard Time",
+            "schedule": {
+              "hours": [
+                "7"
+              ],
+              "minutes": [
+                0
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Offene_Fehler": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "raum_fehlerprotokolls",
+              "$select": "raum_fehlerid,raum_fehlercode",
+              "$filter": "raum_erledigt ne true"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {}
+        },
+        "Haengende_Antraege": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "raum_antrags",
+              "$select": "raum_vorgangsnummer",
+              "$filter": "raum_status eq 880390001 and createdon lt @{addDays(utcNow(), -3)}"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {
+            "Offene_Fehler": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Mail_fehlgeschlagen": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "raum_antrags",
+              "$select": "raum_vorgangsnummer",
+              "$filter": "raum_benachrichtigungsstatus eq 880390002"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {
+            "Haengende_Antraege": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Liste_Fehler": {
+          "runAfter": {
+            "Mail_fehlgeschlagen": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Offene_Fehler')?['body/value']",
+            "select": "@concat(item()?['raum_fehlerid'], ' (', item()?['raum_fehlercode'], ')')"
+          }
+        },
+        "Liste_Haengend": {
+          "runAfter": {
+            "Liste_Fehler": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Haengende_Antraege')?['body/value']",
+            "select": "@item()?['raum_vorgangsnummer']"
+          }
+        },
+        "Liste_Mailfehler": {
+          "runAfter": {
+            "Liste_Haengend": [
+              "Succeeded"
+            ]
+          },
+          "type": "Select",
+          "inputs": {
+            "from": "@outputs('Mail_fehlgeschlagen')?['body/value']",
+            "select": "@item()?['raum_vorgangsnummer']"
+          }
+        },
+        "Etwas_offen": {
+          "runAfter": {
+            "Liste_Mailfehler": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "greater": [
+                  "@add(add(length(outputs('Offene_Fehler')?['body/value']), length(outputs('Haengende_Antraege')?['body/value'])), length(outputs('Mail_fehlgeschlagen')?['body/value']))",
+                  0
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Eskalation_senden": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "@{parameters('Admin E-Mail (raum_AdminEmail)')}",
+                  "emailMessage/Subject": "Raumvergabe: offene Punkte",
+                  "emailMessage/Body": "<p>Guten Morgen,</p><p><b>Offene Fehler (@{length(outputs('Offene_Fehler')?['body/value'])}):</b> @{join(body('Liste_Fehler'), ', ')}</p><p><b>Anträge länger als 3 Tage in Prüfung (@{length(outputs('Haengende_Antraege')?['body/value'])}):</b> @{join(body('Liste_Haengend'), ', ')}</p><p><b>Mailversand fehlgeschlagen (@{length(outputs('Mail_fehlgeschlagen')?['body/value'])}):</b> @{join(body('Liste_Mailfehler'), ', ')}</p><p><a href=\"@{parameters('Backoffice URL (raum_BackofficeUrl)')}\">Backoffice öffnen</a></p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "operationId": "SendEmailV2",
+                  "connectionName": "shared_office365"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

@@ -1,0 +1,11 @@
+<environmentvariabledefinition schemaname="raum_ApproverSachbearbeitung">
+  <defaultvalue>sachbearbeitung@example.org</defaultvalue>
+  <displayname default="Approver E-Mail Sachbearbeitung">
+    <label description="Approver E-Mail Sachbearbeitung" languagecode="1033" />
+  </displayname>
+  <introducedversion>1.0.0.0</introducedversion>
+  <iscustomizable>1</iscustomizable>
+  <isrequired>0</isrequired>
+  <secretstore>0</secretstore>
+  <type>100000000</type>
+</environmentvariabledefinition>

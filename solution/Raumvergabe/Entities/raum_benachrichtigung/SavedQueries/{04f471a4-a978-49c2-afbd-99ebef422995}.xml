@@ -1,0 +1,34 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>0</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>1</isdefault>
+    <savedqueryid>{04f471a4-a978-49c2-afbd-99ebef422995}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="raum_nachrichtenid" select="1" icon="1" preview="1">
+        <row name="result" id="raum_benachrichtigungid">
+          <cell name="raum_nachrichtenid" width="300" />
+          <cell name="createdon" width="125" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>1</querytype>
+    <fetchxml>
+      <fetch version="1.0" mapping="logical">
+        <entity name="raum_benachrichtigung">
+          <attribute name="raum_benachrichtigungid" />
+          <attribute name="raum_nachrichtenid" />
+          <attribute name="createdon" />
+          <order attribute="raum_nachrichtenid" descending="false" />
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Benachrichtigung Advanced Find View" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

@@ -1,0 +1,440 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_office365": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "raum_RaumvergabeOutlook"
+        },
+        "api": {
+          "name": "shared_office365"
+        }
+      },
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_c2204"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Admin E-Mail (raum_AdminEmail)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_AdminEmail"
+          }
+        }
+      },
+      "triggers": {
+        "manual": {
+          "metadata": {
+            "operationMetadataId": "3e8fa654-4d94-4d54-808b-b8235d64719f"
+          },
+          "type": "Request",
+          "kind": "Button",
+          "inputs": {
+            "schema": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "title": "AntragId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "GUID des Antrags",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "number": {
+                  "title": "Typ",
+                  "type": "number",
+                  "x-ms-dynamically-added": true,
+                  "description": "Benachrichtigungstyp",
+                  "x-ms-content-hint": "NUMBER"
+                },
+                "email": {
+                  "title": "Empfaenger",
+                  "type": "string",
+                  "format": "email",
+                  "x-ms-dynamically-added": true,
+                  "description": "Empfaenger",
+                  "x-ms-content-hint": "EMAIL"
+                },
+                "text_1": {
+                  "title": "Betreff",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "Betreff",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "text_2": {
+                  "title": "InhaltHtml",
+                  "type": "string",
+                  "x-ms-dynamically-added": true,
+                  "description": "HTML-Inhalt",
+                  "x-ms-content-hint": "TEXT"
+                },
+                "boolean": {
+                  "title": "FehlerErzwingen",
+                  "type": "boolean",
+                  "x-ms-dynamically-added": true,
+                  "description": "Fehler fuer Demo erzwingen",
+                  "x-ms-content-hint": "BOOLEAN"
+                }
+              },
+              "required": [
+                "text",
+                "number",
+                "email",
+                "text_1",
+                "text_2",
+                "boolean"
+              ]
+            }
+          }
+        }
+      },
+      "actions": {
+        "Benachrichtigung_anlegen": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "raum_benachrichtigungs",
+              "item/raum_antrag@odata.bind": "/raum_antrags(@{triggerBody()['text']})",
+              "item/raum_typ": "@triggerBody()['number']",
+              "item/raum_status": 880390000,
+              "item/raum_versuche": 0
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "CreateRecord",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {}
+        },
+        "Versand": {
+          "runAfter": {
+            "Benachrichtigung_anlegen": [
+              "Succeeded"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "Fehler_erzwingen": {
+              "type": "If",
+              "expression": {
+                "and": [
+                  {
+                    "equals": [
+                      "@triggerBody()?['boolean']",
+                      true
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Erzwungener_Fehler": {
+                  "type": "Compose",
+                  "inputs": "@int('mailfehler')"
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            },
+            "Mail_versenden": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "@{triggerBody()['email']}",
+                  "emailMessage/Subject": "@{triggerBody()['text_1']}",
+                  "emailMessage/Body": "@{triggerBody()['text_2']}",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "operationId": "SendEmailV2",
+                  "connectionName": "shared_office365"
+                },
+                "retryPolicy": {
+                  "type": "fixed",
+                  "count": 2,
+                  "interval": "PT10S"
+                }
+              },
+              "runAfter": {
+                "Fehler_erzwingen": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Benachrichtigung_gesendet": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_benachrichtigungs",
+                  "recordId": "@outputs('Benachrichtigung_anlegen')?['body/raum_benachrichtigungid']",
+                  "item/raum_status": 880390001,
+                  "item/raum_gesendetam": "@utcNow()",
+                  "item/raum_versuche": 1
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Mail_versenden": [
+                  "Succeeded"
+                ]
+              }
+            },
+            "Antrag_gesendet_wenn_Bewerbermail": {
+              "runAfter": {
+                "Benachrichtigung_gesendet": [
+                  "Succeeded"
+                ]
+              },
+              "type": "If",
+              "expression": {
+                "or": [
+                  {
+                    "equals": [
+                      "@triggerBody()['number']",
+                      880390000
+                    ]
+                  },
+                  {
+                    "equals": [
+                      "@triggerBody()['number']",
+                      880390001
+                    ]
+                  }
+                ]
+              },
+              "actions": {
+                "Antrag_gesendet": {
+                  "type": "OpenApiConnection",
+                  "inputs": {
+                    "parameters": {
+                      "entityName": "raum_antrags",
+                      "recordId": "@triggerBody()['text']",
+                      "item/raum_benachrichtigungsstatus": 880390001
+                    },
+                    "host": {
+                      "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                      "operationId": "UpdateRecord",
+                      "connectionName": "shared_commondataserviceforapps"
+                    }
+                  }
+                }
+              },
+              "else": {
+                "actions": {}
+              }
+            }
+          }
+        },
+        "Antwort_OK": {
+          "runAfter": {
+            "Versand": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "PowerApp",
+          "inputs": {
+            "statusCode": 200,
+            "body": {
+              "erfolg": true,
+              "benachrichtigungid": "@{outputs('Benachrichtigung_anlegen')?['body/raum_benachrichtigungid']}"
+            },
+            "schema": {
+              "type": "object",
+              "properties": {
+                "erfolg": {
+                  "title": "Erfolg",
+                  "type": "boolean",
+                  "x-ms-dynamically-added": true
+                },
+                "benachrichtigungid": {
+                  "title": "BenachrichtigungId",
+                  "type": "string",
+                  "x-ms-dynamically-added": true
+                }
+              }
+            }
+          }
+        },
+        "Versand_Fehler": {
+          "runAfter": {
+            "Versand": [
+              "Failed",
+              "TimedOut",
+              "Skipped"
+            ]
+          },
+          "type": "Scope",
+          "actions": {
+            "Fehler_finden": {
+              "type": "Query",
+              "inputs": {
+                "from": "@result('Versand')",
+                "where": "@equals(item()?['status'], 'Failed')"
+              }
+            },
+            "Benachrichtigung_Fehler": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_benachrichtigungs",
+                  "recordId": "@outputs('Benachrichtigung_anlegen')?['body/raum_benachrichtigungid']",
+                  "item/raum_status": 880390002,
+                  "item/raum_versuche": 3
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Fehler_finden": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              }
+            },
+            "Antrag_Fehler": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_antrags",
+                  "recordId": "@triggerBody()['text']",
+                  "item/raum_benachrichtigungsstatus": 880390002
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Benachrichtigung_Fehler": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              }
+            },
+            "Fehler_protokollieren": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_fehlerprotokolls",
+                  "item/raum_zeitpunkt": "@utcNow()",
+                  "item/raum_antrag@odata.bind": "/raum_antrags(@{triggerBody()['text']})",
+                  "item/raum_flow": "Mail senden",
+                  "item/raum_flowrunlink": "@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])}",
+                  "item/raum_fehlercode": "MAIL",
+                  "item/raum_fehlertext": "@{coalesce(first(body('Fehler_finden'))?['error']?['message'], string(first(body('Fehler_finden'))?['outputs']?['body']), 'Mailversand fehlgeschlagen')}"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "CreateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              },
+              "runAfter": {
+                "Antrag_Fehler": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              }
+            },
+            "Admin_informieren": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "emailMessage/To": "@parameters('Admin E-Mail (raum_AdminEmail)')",
+                  "emailMessage/Subject": "Mailversand fehlgeschlagen",
+                  "emailMessage/Body": "<p>Ein Mailversand ist fehlgeschlagen.</p><p>Flow-Lauf: <a href=\"@{concat('https://make.powerautomate.com/environments/', workflow()?['tags']?['environmentName'], '/flows/', workflow()?['name'], '/runs/', workflow()?['run']?['name'])}\">Lauf öffnen</a></p><p>Siehe Backoffice, Ansicht Offene Fehler.</p>",
+                  "emailMessage/Importance": "Normal"
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_office365",
+                  "operationId": "SendEmailV2",
+                  "connectionName": "shared_office365"
+                }
+              },
+              "runAfter": {
+                "Fehler_protokollieren": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              }
+            },
+            "Antwort_Fehler": {
+              "runAfter": {
+                "Admin_informieren": [
+                  "Succeeded",
+                  "Failed",
+                  "Skipped",
+                  "TimedOut"
+                ]
+              },
+              "type": "Response",
+              "kind": "PowerApp",
+              "inputs": {
+                "statusCode": 200,
+                "body": {
+                  "erfolg": false,
+                  "benachrichtigungid": "@{outputs('Benachrichtigung_anlegen')?['body/raum_benachrichtigungid']}"
+                },
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "erfolg": {
+                      "title": "Erfolg",
+                      "type": "boolean",
+                      "x-ms-dynamically-added": true
+                    },
+                    "benachrichtigungid": {
+                      "title": "BenachrichtigungId",
+                      "type": "string",
+                      "x-ms-dynamically-added": true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "templateName": ""
+  },
+  "schemaVersion": "1.0.0.0"
+}

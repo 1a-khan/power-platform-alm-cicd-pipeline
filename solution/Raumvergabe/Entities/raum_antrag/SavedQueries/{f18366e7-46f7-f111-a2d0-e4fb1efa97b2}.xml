@@ -1,0 +1,49 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<savedqueries xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <savedquery>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <isquickfindquery>0</isquickfindquery>
+    <isprivate>0</isprivate>
+    <isdefault>0</isdefault>
+    <savedqueryid>{f18366e7-46f7-f111-a2d0-e4fb1efa97b2}</savedqueryid>
+    <layoutxml>
+      <grid name="resultset" jump="raum_vorgangsnummer" select="1" icon="1" preview="1">
+        <row name="result" id="raum_antragid">
+          <cell name="raum_vorgangsnummer" width="200" />
+          <cell name="raum_titel" width="100" />
+          <cell name="raum_beginn" width="100" />
+          <cell name="raum_personenzahl" width="115" />
+          <cell name="raum_zustaendigkeit" width="117" />
+          <cell name="raum_status" width="100" />
+          <cell name="raum_benachrichtigungsstatus" width="177" />
+          <cell name="ownerid" width="100" />
+        </row>
+      </grid>
+    </layoutxml>
+    <querytype>0</querytype>
+    <fetchxml>
+      <fetch version="1.0" output-format="xml-platform" mapping="logical" distinct="true">
+        <entity name="raum_antrag">
+          <attribute name="raum_vorgangsnummer" />
+          <attribute name="raum_antragid" />
+          <attribute name="raum_titel" />
+          <attribute name="raum_beginn" />
+          <attribute name="raum_personenzahl" />
+          <attribute name="raum_zustaendigkeit" />
+          <attribute name="raum_status" />
+          <attribute name="raum_benachrichtigungsstatus" />
+          <attribute name="ownerid" />
+          <order attribute="raum_beginn" descending="false" />
+          <filter type="and">
+            <condition attribute="raum_benachrichtigungsstatus" operator="eq" value="880390002" />
+          </filter>
+        </entity>
+      </fetch>
+    </fetchxml>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <LocalizedNames>
+      <LocalizedName description="Benachrichtigung fehlgeschlagen" languagecode="1033" />
+    </LocalizedNames>
+  </savedquery>
+</savedqueries>

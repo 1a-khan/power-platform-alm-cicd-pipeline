@@ -1,0 +1,399 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<forms xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <systemform>
+    <formid>{94a9d5e4-2336-43d6-a813-30b48efb65ea}</formid>
+    <IntroducedVersion>1.0.0.0</IntroducedVersion>
+    <FormPresentation>1</FormPresentation>
+    <FormActivationState>1</FormActivationState>
+    <form headerdensity="HighWithControls">
+      <tabs>
+        <tab verticallayout="true" id="{90891e4a-c33a-40fa-9399-948a8d5bed73}" IsUserDefined="1">
+          <labels>
+            <label description="General" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section showlabel="true" showbar="false" IsUserDefined="0" id="{8088c332-1e9f-4e48-bb78-22f6e15c5e7c}" name="sec_antragsteller">
+                  <labels>
+                    <label description="Antragsteller:in" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row>
+                      <cell id="{5e79731b-7c55-4e43-a8fe-acb254ae8738}">
+                        <labels>
+                          <label description="Vorgangsnummer" languagecode="1033" />
+                        </labels>
+                        <control id="raum_vorgangsnummer" classid="{4273EDBD-AC1D-40d3-9FB2-095C621B552D}" datafieldname="raum_vorgangsnummer" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c30ac9ca-65ab-4317-9a01-d36d4f3b7181}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Name Antragsteller:in" languagecode="1033" />
+                        </labels>
+                        <control id="raum_antragstellername" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="raum_antragstellername" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{7c2232ac-b256-48de-ab06-14545a10d66d}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="E-Mail" languagecode="1033" />
+                        </labels>
+                        <control id="raum_email" classid="{ADA2203E-B4CD-49BE-9DDF-234642B43B52}" datafieldname="raum_email" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1c33c9a6-c48a-48b9-a238-803aeac485ef}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Telefon" languagecode="1033" />
+                        </labels>
+                        <control id="raum_telefon" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="raum_telefon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{3047c46b-6e2d-4798-ad78-4c05d347398e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Organisation" languagecode="1033" />
+                        </labels>
+                        <control id="raum_organisation" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="raum_organisation" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_veranstaltung" id="ede2feea-920a-4dba-91da-193adb578fb7" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Veranstaltung" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{50ade9fd-7d11-4a9c-9dcb-b858d9b8ea71}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Titel" languagecode="1033" />
+                        </labels>
+                        <control id="raum_titel" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="raum_titel" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{80727f63-0d34-4b32-ae8d-8fedbc1f8d42}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Beginn" languagecode="1033" />
+                        </labels>
+                        <control id="raum_beginn" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="raum_beginn" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{112f8ccf-a288-48be-85f5-78ae62beb498}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Ende" languagecode="1033" />
+                        </labels>
+                        <control id="raum_ende" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="raum_ende" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{401dbac5-b335-44c2-908e-cfdacc866d45}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Personenzahl" languagecode="1033" />
+                        </labels>
+                        <control id="raum_personenzahl" classid="{C6D124CA-7EDA-4A60-AEA9-7FB8D318B68F}" datafieldname="raum_personenzahl" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{82a48f8a-ece5-472e-91d7-6a23ef0c6ede}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Veranstaltungsart" languagecode="1033" />
+                        </labels>
+                        <control id="raum_veranstaltungsart" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="raum_veranstaltungsart" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{64c2179f-b052-4e79-a63f-c3e082729d53}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Kommerziell" languagecode="1033" />
+                        </labels>
+                        <control id="raum_kommerziell" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="raum_kommerziell" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{d32a47a8-cea7-4f91-9e64-6df4e583bc52}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Eintrittspreis" languagecode="1033" />
+                        </labels>
+                        <control id="raum_eintrittspreis" classid="{C3EFE0C3-0EC6-42BE-8349-CBD9079DFD8E}" datafieldname="raum_eintrittspreis" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{47f4ed04-5d8b-414e-86c5-b667d3754313}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Programm" languagecode="1033" />
+                        </labels>
+                        <control id="raum_programm" classid="{0A7FF475-B016-4687-9CE5-042BFDBD6519}" datafieldname="raum_programm" disabled="false" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_bearbeitung" id="b10ce073-0e20-427c-bb41-ede06845e221" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Bearbeitung" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{ba29acb7-9c1a-483d-8a8e-dca8cdfa0c84}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Status" languagecode="1033" />
+                        </labels>
+                        <control id="raum_status" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="raum_status" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cf996898-d687-46c2-8de6-12ff420a670a}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Zuständigkeit" languagecode="1033" />
+                        </labels>
+                        <control id="raum_zustaendigkeit" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="raum_zustaendigkeit" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c168f53b-2e6b-4d35-9fb8-f5e3cb2a79e4}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entscheidungsquelle" languagecode="1033" />
+                        </labels>
+                        <control id="raum_entscheidungsquelle" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="raum_entscheidungsquelle" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{1acb9688-5e40-4a64-b890-915d7e8e250f}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entschieden von" languagecode="1033" />
+                        </labels>
+                        <control id="raum_entschiedenvon" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="raum_entschiedenvon" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{b5ce589c-28df-41bc-a01e-220aa6d05cf8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entschieden von (E-Mail)" languagecode="1033" />
+                        </labels>
+                        <control id="raum_entschiedenvonemail" classid="{ADA2203E-B4CD-49BE-9DDF-234642B43B52}" datafieldname="raum_entschiedenvonemail" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{6db1a11b-f3df-43be-af6f-6722786630c8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Entschieden am" languagecode="1033" />
+                        </labels>
+                        <control id="raum_entschiedenam" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="raum_entschiedenam" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ff4d9c9e-ec3a-4776-9391-4febe539e6b2}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Kommentar" languagecode="1033" />
+                        </labels>
+                        <control id="raum_kommentar" classid="{E0DECE4B-6FC8-4A8F-A065-082708572369}" datafieldname="raum_kommentar" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{ad953933-b83b-4981-8253-c1c0d886e14e}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Benachrichtigungsstatus" languagecode="1033" />
+                        </labels>
+                        <control id="raum_benachrichtigungsstatus" classid="{3EF39988-22BB-4F0B-BBBE-64B5A3748AEE}" datafieldname="raum_benachrichtigungsstatus" disabled="false" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a337e160-61e8-47a0-b37e-a66c26c3ea4e}" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Owner" languagecode="1033" />
+                        </labels>
+                        <control id="ownerid" classid="{270BD3DB-D9AF-4782-9025-509E298DEC0A}" datafieldname="ownerid" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+        <tab name="tab_verlauf" id="1f448230-97e3-41e9-8964-e1f29ea361be" IsUserDefined="0" locklevel="0" showlabel="true">
+          <labels>
+            <label description="Verlauf" languagecode="1033" />
+          </labels>
+          <columns>
+            <column width="100%">
+              <sections>
+                <section name="sec_technisch" id="4beff0d0-b492-49ec-ab3f-9c3b3964079c" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Technisch (nur lesen)" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell id="{6241f56d-7c70-484e-ab3a-9f2340debbcf}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Tally Submission ID" languagecode="1033" />
+                        </labels>
+                        <control id="raum_tallysubmissionid" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="raum_tallysubmissionid" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{a7eb9b60-88f8-41a6-bc98-3974e3f031cd}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Token gültig bis" languagecode="1033" />
+                        </labels>
+                        <control id="raum_tokengueltigbis" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="raum_tokengueltigbis" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{f421a069-842d-4474-a78d-b637a48f8cc3}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Token benutzt" languagecode="1033" />
+                        </labels>
+                        <control id="raum_tokenbenutzt" classid="{67FAC785-CD58-4F9F-ABB3-4B7DDC6ED5ED}" datafieldname="raum_tokenbenutzt" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{c3e38c9c-cdcd-4ab8-b73a-0a62961e76d8}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Datenschutzhinweis bestätigt am" languagecode="1033" />
+                        </labels>
+                        <control id="raum_datenschutzbestaetigtam" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="raum_datenschutzbestaetigtam" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{56ba2585-4886-4853-ab76-aceb85883331}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Datenschutzhinweis Version" languagecode="1033" />
+                        </labels>
+                        <control id="raum_datenschutzversion" classid="{4273EDBD-AC1D-40D3-9FB2-095C621B552D}" datafieldname="raum_datenschutzversion" disabled="true" />
+                      </cell>
+                    </row>
+                    <row>
+                      <cell id="{cb73717b-665a-4b47-aad5-a30f4e7aa8dd}" locklevel="0" colspan="1" rowspan="1">
+                        <labels>
+                          <label description="Löschdatum" languagecode="1033" />
+                        </labels>
+                        <control id="raum_loeschdatum" classid="{5B773807-9FB2-42DB-97C3-7A91EFF8ADFF}" datafieldname="raum_loeschdatum" disabled="true" />
+                      </cell>
+                    </row>
+                  </rows>
+                </section>
+                <section name="sec_verlauf" id="9d70b5db-f509-49bd-9c85-e079834a9de9" IsUserDefined="0" locklevel="0" showlabel="true" showbar="false" layout="varwidth" celllabelalignment="Left" celllabelposition="Left" columns="1" labelwidth="115">
+                  <labels>
+                    <label description="Verlauf" languagecode="1033" />
+                  </labels>
+                  <rows>
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{6460b548-7e49-4849-b09a-afbe38fc64f7}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Benachrichtigungen" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="sg_benachrichtigungen" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>raum_raum_antrag_raum_benachrichtigung_antrag</RelationshipName>
+                            <TargetEntityType>raum_benachrichtigung</TargetEntityType>
+                            <ViewId>{DE0F5466-EAB2-4ABC-92D0-904254F1BC8C}</ViewId>
+                            <ViewIds>{DE0F5466-EAB2-4ABC-92D0-904254F1BC8C}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                    <row>
+                      <cell locklevel="0" id="{c52a5832-8bc2-4269-b4d6-2ef498279b96}" rowspan="4" colspan="1" auto="false">
+                        <labels>
+                          <label description="Benachrichtigungen" languagecode="1033" />
+                        </labels>
+                        <control indicationOfSubgrid="true" id="sg_fehlerprotokolle" classid="{E7A81278-8635-4D9E-8D4D-59480B391C5B}">
+                          <parameters>
+                            <RecordsPerPage>4</RecordsPerPage>
+                            <AutoExpand>Fixed</AutoExpand>
+                            <EnableQuickFind>false</EnableQuickFind>
+                            <EnableViewPicker>false</EnableViewPicker>
+                            <EnableChartPicker>true</EnableChartPicker>
+                            <ChartGridMode>All</ChartGridMode>
+                            <RelationshipName>raum_raum_antrag_raum_fehlerprotokoll_antrag</RelationshipName>
+                            <TargetEntityType>raum_fehlerprotokoll</TargetEntityType>
+                            <ViewId>{A865AD63-E901-4E27-A6C4-15AB5892203B}</ViewId>
+                            <ViewIds>{A865AD63-E901-4E27-A6C4-15AB5892203B}</ViewIds>
+                          </parameters>
+                        </control>
+                      </cell>
+                    </row>
+                    <row />
+                    <row />
+                    <row />
+                  </rows>
+                </section>
+              </sections>
+            </column>
+          </columns>
+        </tab>
+      </tabs>
+      <header id="{41e3aab1-736d-4b22-9566-fb9d7b66b677}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{93ba4643-7dea-47b0-a428-56cc3ed532a7}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{975a71bb-e032-4235-858f-5cd45f603524}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{e2f5f36e-e139-40c9-b9d1-25991e6f4c8e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </header>
+      <footer id="{318ca599-a39a-4ec7-9cc1-b7bb9d8dd867}" celllabelposition="Top" columns="111" labelwidth="115" celllabelalignment="Left">
+        <rows>
+          <row>
+            <cell id="{4bc4b94b-7b47-4d9e-b5fb-3e86ee140bcb}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{28073348-bd97-4fde-a13b-a6ffc896f39f}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+            <cell id="{62ad59c4-b4d3-484b-a55f-81b7ec41083e}" showlabel="false">
+              <labels>
+                <label description="" languagecode="1033" />
+              </labels>
+            </cell>
+          </row>
+        </rows>
+      </footer>
+      <DisplayConditions Order="0" FallbackForm="true">
+        <Everyone />
+      </DisplayConditions>
+    </form>
+    <IsCustomizable>1</IsCustomizable>
+    <CanBeDeleted>1</CanBeDeleted>
+    <LocalizedNames>
+      <LocalizedName description="Information" languagecode="1033" />
+    </LocalizedNames>
+    <Descriptions>
+      <Description description="A form for this entity." languagecode="1033" />
+    </Descriptions>
+  </systemform>
+</forms>
