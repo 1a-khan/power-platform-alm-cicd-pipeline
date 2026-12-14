@@ -30,6 +30,11 @@ from pathlib import Path
 
 from tally_api import load_env, request, set_env
 
+
+def shown(form_id):
+    """Form IDs stay out of CI logs (Actions logs are public with a public repo)."""
+    return "<form id>" if os.environ.get("CI") else form_id
+
 HERE = Path(__file__).parent
 FORM_FILE = HERE / "form.json"
 BACKUP_DIR = HERE / "export" / "backups"
@@ -62,7 +67,7 @@ def deploy_form(env, target):
     if form_id:
         backup(env, target, form_id)
         result = request(env, "PATCH", f"/forms/{form_id}", {"name": name, **form})
-        print(f"[{target}] Updated form {form_id} ({len(form['blocks'])} blocks)")
+        print(f"[{target}] Updated form {shown(form_id)} ({len(form['blocks'])} blocks)")
     elif os.environ.get("CI"):
         sys.exit(f"[{target}] {key} is not set. Create the form locally once and store its id as a CI variable.")
     else:
@@ -71,7 +76,10 @@ def deploy_form(env, target):
         set_env(key, form_id)
         result = request(env, "PATCH", f"/forms/{form_id}", {"name": name})
         print(f"[{target}] Created form {form_id} and saved {key} in .env")
-    print(f"Name: {result.get('name')}  Status: {result.get('status')}  Edit: https://tally.so/forms/{form_id}/edit  Live: https://tally.so/r/{form_id}")
+    if os.environ.get("CI"):
+        print(f"Name: {result.get('name')}  Status: {result.get('status')}")
+    else:
+        print(f"Name: {result.get('name')}  Status: {result.get('status')}  Edit: https://tally.so/forms/{form_id}/edit  Live: https://tally.so/r/{form_id}")
     return form_id
 
 
