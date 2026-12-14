@@ -1,0 +1,312 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_c2204"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        },
+        "Approver E-Mail Leitung (raum_ApproverLeitung)": {
+          "defaultValue": "",
+          "type": "String",
+          "metadata": {
+            "schemaName": "raum_ApproverLeitung"
+          }
+        }
+      },
+      "outputs": {},
+      "triggers": {
+        "manual": {
+          "type": "Request",
+          "kind": "Http",
+          "inputs": {
+            "triggerAuthenticationType": "All",
+            "method": "POST"
+          }
+        }
+      },
+      "actions": {
+        "Token": {
+          "runAfter": {},
+          "type": "Compose",
+          "inputs": "@coalesce(triggerOutputs()?['queries']?['token'], '')"
+        },
+        "Seite_Ungueltig": {
+          "runAfter": {
+            "Token": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "<!doctype html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Link ungültig</title><style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}</style></head><body><h1>Link ungültig</h1><p>Dieser Link ist ungültig, abgelaufen oder wurde bereits verwendet.</p></body></html>"
+        },
+        "Token_Format": {
+          "runAfter": {
+            "Seite_Ungueltig": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@length(outputs('Token'))",
+                  36
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "Ungueltig_1": {
+                "type": "Response",
+                "kind": "Http",
+                "inputs": {
+                  "statusCode": 200,
+                  "headers": {
+                    "Content-Type": "text/html; charset=utf-8",
+                    "Cache-Control": "no-store",
+                    "X-Robots-Tag": "noindex"
+                  },
+                  "body": "@outputs('Seite_Ungueltig')"
+                }
+              },
+              "Ende_1": {
+                "runAfter": {
+                  "Ungueltig_1": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          }
+        },
+        "Antrag_suchen": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "raum_antrags",
+              "$select": "raum_antragid,raum_vorgangsnummer,raum_titel,raum_beginn,raum_ende,raum_personenzahl,raum_antragstellername,raum_organisation,raum_tokenbenutzt,raum_tokengueltigbis,raum_status",
+              "$filter": "raum_entscheidungstoken eq '@{outputs('Token')}'",
+              "$top": 1
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "ListRecords",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {
+            "Token_Format": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Link_gueltig": {
+          "runAfter": {
+            "Antrag_suchen": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@length(outputs('Antrag_suchen')?['body/value'])",
+                  1
+                ]
+              },
+              {
+                "equals": [
+                  "@first(outputs('Antrag_suchen')?['body/value'])?['raum_tokenbenutzt']",
+                  false
+                ]
+              },
+              {
+                "greater": [
+                  "@ticks(coalesce(first(outputs('Antrag_suchen')?['body/value'])?['raum_tokengueltigbis'], '1900-01-01T00:00:00Z'))",
+                  "@ticks(utcNow())"
+                ]
+              },
+              {
+                "equals": [
+                  "@first(outputs('Antrag_suchen')?['body/value'])?['raum_status']",
+                  880390001
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "Ungueltig_2": {
+                "type": "Response",
+                "kind": "Http",
+                "inputs": {
+                  "statusCode": 200,
+                  "headers": {
+                    "Content-Type": "text/html; charset=utf-8",
+                    "Cache-Control": "no-store",
+                    "X-Robots-Tag": "noindex"
+                  },
+                  "body": "@outputs('Seite_Ungueltig')"
+                }
+              },
+              "Ende_2": {
+                "runAfter": {
+                  "Ungueltig_2": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          }
+        },
+        "Entscheidung": {
+          "runAfter": {
+            "Link_gueltig": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@coalesce(triggerFormDataValue('entscheidung'), '')"
+        },
+        "Kommentar": {
+          "runAfter": {
+            "Entscheidung": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@coalesce(triggerFormDataValue('kommentar'), '')"
+        },
+        "Entscheidung_gueltig": {
+          "runAfter": {
+            "Kommentar": [
+              "Succeeded"
+            ]
+          },
+          "type": "If",
+          "expression": {
+            "or": [
+              {
+                "equals": [
+                  "@outputs('Entscheidung')",
+                  "freigeben"
+                ]
+              },
+              {
+                "equals": [
+                  "@outputs('Entscheidung')",
+                  "ablehnen"
+                ]
+              }
+            ]
+          },
+          "actions": {},
+          "else": {
+            "actions": {
+              "Ungueltig_3": {
+                "type": "Response",
+                "kind": "Http",
+                "inputs": {
+                  "statusCode": 200,
+                  "headers": {
+                    "Content-Type": "text/html; charset=utf-8",
+                    "Cache-Control": "no-store",
+                    "X-Robots-Tag": "noindex"
+                  },
+                  "body": "@outputs('Seite_Ungueltig')"
+                }
+              },
+              "Ende_3": {
+                "runAfter": {
+                  "Ungueltig_3": [
+                    "Succeeded"
+                  ]
+                },
+                "type": "Terminate",
+                "inputs": {
+                  "runStatus": "Succeeded"
+                }
+              }
+            }
+          }
+        },
+        "Entscheidung_speichern": {
+          "type": "OpenApiConnection",
+          "inputs": {
+            "parameters": {
+              "entityName": "raum_antrags",
+              "recordId": "@first(outputs('Antrag_suchen')?['body/value'])?['raum_antragid']",
+              "item/raum_status": "@if(equals(outputs('Entscheidung'), 'freigeben'), 880390002, 880390003)",
+              "item/raum_entscheidungsquelle": 880390001,
+              "item/raum_entschiedenam": "@utcNow()",
+              "item/raum_kommentar": "@outputs('Kommentar')",
+              "item/raum_tokenbenutzt": true,
+              "item/raum_entschiedenvonemail": "@parameters('Approver E-Mail Leitung (raum_ApproverLeitung)')"
+            },
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "UpdateRecord",
+              "connectionName": "shared_commondataserviceforapps"
+            }
+          },
+          "runAfter": {
+            "Entscheidung_gueltig": [
+              "Succeeded"
+            ]
+          }
+        },
+        "Danke": {
+          "runAfter": {
+            "Entscheidung_speichern": [
+              "Succeeded"
+            ]
+          },
+          "type": "Response",
+          "kind": "Http",
+          "inputs": {
+            "statusCode": 200,
+            "headers": {
+              "Content-Type": "text/html; charset=utf-8",
+              "Cache-Control": "no-store",
+              "X-Robots-Tag": "noindex"
+            },
+            "body": "<!doctype html><html lang=\"de\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Danke</title><style>body{font-family:system-ui,sans-serif;max-width:640px;margin:2rem auto;padding:0 1rem}</style></head><body><h1>Danke</h1><p>Ihre Entscheidung (@{if(equals(outputs('Entscheidung'), 'freigeben'), 'Freigabe', 'Ablehnung')}) zu Antrag @{first(outputs('Antrag_suchen')?['body/value'])?['raum_vorgangsnummer']} ist gespeichert. Die Antragstellerin bzw. der Antragsteller wird per E-Mail informiert.</p></body></html>"
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}

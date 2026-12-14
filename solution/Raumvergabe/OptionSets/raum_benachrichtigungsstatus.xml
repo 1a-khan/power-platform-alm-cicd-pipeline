@@ -1,0 +1,32 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="raum_benachrichtigungsstatus" localizedName="Benachrichtigungsstatus" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Benachrichtigungsstatus" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="880390000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Ausstehend" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Gesendet" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Fehler" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Erneut gesendet" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

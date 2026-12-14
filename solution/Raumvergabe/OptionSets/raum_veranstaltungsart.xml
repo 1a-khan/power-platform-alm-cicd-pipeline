@@ -1,0 +1,42 @@
+﻿<?xml version="1.0" encoding="utf-8"?>
+<optionset Name="raum_veranstaltungsart" localizedName="Veranstaltungsart" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance">
+  <OptionSetType>picklist</OptionSetType>
+  <IsGlobal>1</IsGlobal>
+  <IntroducedVersion>1.0.0.0</IntroducedVersion>
+  <IsCustomizable>1</IsCustomizable>
+  <displaynames>
+    <displayname description="Veranstaltungsart" languagecode="1033" />
+  </displaynames>
+  <options>
+    <option value="880390000" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Vortrag/Lesung" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390001" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Workshop/Seminar" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390002" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Versammlung/Sitzung" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390003" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Kulturveranstaltung" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390004" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Ausstellung" languagecode="1033" />
+      </labels>
+    </option>
+    <option value="880390005" ExternalValue="" IsHidden="0">
+      <labels>
+        <label description="Sonstiges" languagecode="1033" />
+      </labels>
+    </option>
+  </options>
+</optionset>

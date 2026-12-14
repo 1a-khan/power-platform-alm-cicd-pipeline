@@ -1,0 +1,120 @@
+{
+  "properties": {
+    "connectionReferences": {
+      "shared_commondataserviceforapps": {
+        "runtimeSource": "embedded",
+        "connection": {
+          "connectionReferenceLogicalName": "new_sharedcommondataserviceforapps_c2204"
+        },
+        "api": {
+          "name": "shared_commondataserviceforapps"
+        }
+      }
+    },
+    "definition": {
+      "$schema": "https://schema.management.azure.com/providers/Microsoft.Logic/schemas/2016-06-01/workflowdefinition.json#",
+      "contentVersion": "1.0.0.0",
+      "parameters": {
+        "$connections": {
+          "defaultValue": {},
+          "type": "Object"
+        },
+        "$authentication": {
+          "defaultValue": {},
+          "type": "SecureObject"
+        }
+      },
+      "outputs": {},
+      "triggers": {
+        "Zeile_geaendert": {
+          "type": "OpenApiConnectionWebhook",
+          "inputs": {
+            "host": {
+              "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+              "operationId": "SubscribeWebhookTrigger",
+              "connectionName": "shared_commondataserviceforapps"
+            },
+            "parameters": {
+              "subscriptionRequest/message": 3,
+              "subscriptionRequest/entityname": "raum_antrag",
+              "subscriptionRequest/scope": 4,
+              "subscriptionRequest/filteringattributes": "raum_status",
+              "subscriptionRequest/filterexpression": "raum_status eq 880390002 or raum_status eq 880390003"
+            }
+          }
+        }
+      },
+      "actions": {
+        "Aus_Backoffice": {
+          "runAfter": {},
+          "type": "If",
+          "expression": {
+            "and": [
+              {
+                "equals": [
+                  "@triggerOutputs()?['body/raum_entscheidungsquelle']",
+                  null
+                ]
+              }
+            ]
+          },
+          "actions": {
+            "Backoffice_Entscheidung": {
+              "type": "OpenApiConnection",
+              "inputs": {
+                "parameters": {
+                  "entityName": "raum_antrags",
+                  "recordId": "@triggerOutputs()?['body/raum_antragid']",
+                  "item/raum_entscheidungsquelle": 880390000,
+                  "item/raum_entschiedenam": "@utcNow()",
+                  "item/raum_entschiedenvon@odata.bind": "/systemusers(@{triggerOutputs()?['body/_modifiedby_value']})",
+                  "item/raum_tokenbenutzt": true
+                },
+                "host": {
+                  "apiId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps",
+                  "operationId": "UpdateRecord",
+                  "connectionName": "shared_commondataserviceforapps"
+                }
+              }
+            }
+          },
+          "else": {
+            "actions": {}
+          }
+        },
+        "Freigegeben": {
+          "runAfter": {
+            "Aus_Backoffice": [
+              "Succeeded"
+            ]
+          },
+          "type": "Compose",
+          "inputs": "@equals(triggerOutputs()?['body/raum_status'], 880390002)"
+        },
+        "Ergebnis_Mail": {
+          "runAfter": {
+            "Freigegeben": [
+              "Succeeded"
+            ]
+          },
+          "type": "Workflow",
+          "inputs": {
+            "host": {
+              "workflowReferenceName": "a494d9c7-7af7-f111-a2d0-e4fb1efa97b2"
+            },
+            "body": {
+              "text": "@{triggerOutputs()?['body/raum_antragid']}",
+              "number": 880390001,
+              "email": "@{triggerOutputs()?['body/raum_email']}",
+              "text_1": "Entscheidung zu Ihrem Antrag @{triggerOutputs()?['body/raum_vorgangsnummer']}",
+              "text_2": "<p>Guten Tag @{replace(replace(replace(string(coalesce(triggerOutputs()?['body/raum_antragstellername'], '')), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')},</p><p>Ihr Antrag @{triggerOutputs()?['body/raum_vorgangsnummer']} (@{replace(replace(replace(string(triggerOutputs()?['body/raum_titel']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;')}) wurde <b>@{if(outputs('Freigegeben'), 'freigegeben', 'abgelehnt')}</b>.</p>@{if(empty(coalesce(triggerOutputs()?['body/raum_kommentar'], '')), '', concat('<p><b>Kommentar:</b> ', replace(replace(replace(string(triggerOutputs()?['body/raum_kommentar']), '&', '&amp;'), '<', '&lt;'), '>', '&gt;'), '</p>'))}<p>Mit freundlichen Grüßen<br>Raumvergabe (Demo)</p>",
+              "boolean": false
+            }
+          }
+        }
+      }
+    },
+    "templateName": null
+  },
+  "schemaVersion": "1.0.0.0"
+}
