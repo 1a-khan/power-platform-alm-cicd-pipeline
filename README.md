@@ -9,7 +9,10 @@ Room booking request process: Tally form → Power Automate → Dataverse → ap
 | `tally/` | Tally form as JSON plus deploy/export scripts |
 | `solution/` | Power Platform solution, exported from Dev by the pipeline |
 | `dataverse/schema/` | The Web API requests that created the data model (record, not a deploy source) |
-| `.github/workflows/` | Deployment Dev → Staging → Production |
+| `.github/workflows/` | Pipeline Dev → Staging |
+| `deploy/` | Staging settings (placeholders) and teams |
+| `tools/` | Pipeline helpers: Dataverse Web API, sanitizer, confidential-data check |
+| `docs/` | [Making a change: Dev → Staging](docs/change-process.md), [data model](docs/datamodel.md) |
 
 ## Setup
 
@@ -26,10 +29,15 @@ The form lives in Git, not only in Tally:
 | `tally/deploy.py` | Creates the form on the first run, afterwards replaces it. `--target dev` (default) or `--target staging`. Saves the live form to `tally/export/backups/` before each update |
 | `tally/test_receiver.py` | Sends test webhooks to the receiver flow in Dev (`python3 tally/test_receiver.py --list`) |
 | `tally/export.py` | Saves the live form to `tally/export/form.live.json`, to catch changes made in the Tally editor |
+| `tally/compare.py` | Lists question differences between the live form and the code, after a change in the Tally editor |
 
 Block IDs are stable between builds, so the field keys in the webhook payload don't change.
 
+Step by step for form, data model and flow changes: [docs/change-process.md](docs/change-process.md).
+
 ## Pipeline: Dev → Staging
+
+Data model: [docs/datamodel.md](docs/datamodel.md) (Mermaid diagram). How to make and roll out a change: [docs/change-process.md](docs/change-process.md).
 
 ```
 init-demo (Dev, unmanaged)

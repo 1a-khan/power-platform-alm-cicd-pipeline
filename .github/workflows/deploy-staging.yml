@@ -10,7 +10,8 @@ name: Deploy to Staging
 on:
   push:
     branches: [main]
-    paths: ["solution/**", "tally/**", "deploy/**"]
+    # Only files that change what Staging gets (not docs, tests or local helpers)
+    paths: ["solution/**", "tally/form.json", "tally/deploy.py", "tally/tally_api.py", "deploy/**"]
   workflow_dispatch:
 
 env:
