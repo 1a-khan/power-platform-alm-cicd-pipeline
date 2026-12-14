@@ -24,27 +24,23 @@ jobs:
 
       - uses: microsoft/powerplatform-actions/actions-install@v1
 
-      # Unmanaged and managed export, both needed for unpack "Both"
-      - uses: microsoft/powerplatform-actions/export-solution@v1
-        with:
-          environment-url: ${{ vars.PP_DEV_URL }}
-          app-id: ${{ vars.PP_APP_ID }}
-          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
-          tenant-id: ${{ vars.PP_TENANT_ID }}
-          solution-name: ${{ env.SOLUTION }}
-          solution-output-file: out/${{ env.SOLUTION }}.zip
-          run-asynchronously: true
-
-      - uses: microsoft/powerplatform-actions/export-solution@v1
-        with:
-          environment-url: ${{ vars.PP_DEV_URL }}
-          app-id: ${{ vars.PP_APP_ID }}
-          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
-          tenant-id: ${{ vars.PP_TENANT_ID }}
-          solution-name: ${{ env.SOLUTION }}
-          solution-output-file: out/${{ env.SOLUTION }}_managed.zip
-          managed: true
-          run-asynchronously: true
+      # Unmanaged and managed export, both needed for unpack "Both".
+      # pac directly instead of the export action: the action resolves the environment
+      # through the tenant admin API, which the app may not use in this tenant.
+      # With the URL only in "auth create", pac talks to Dataverse directly.
+      - name: Export from Dev
+        env:
+          PP_CLIENT_SECRET: ${{ secrets.PP_CLIENT_SECRET }}
+        run: |
+          dotnet tool install --global Microsoft.PowerApps.CLI.Tool
+          export PATH="$PATH:$HOME/.dotnet/tools"
+          pac auth create --name dev --environment "${{ vars.PP_DEV_URL }}" \
+            --applicationId "${{ vars.PP_APP_ID }}" --tenant "${{ vars.PP_TENANT_ID }}" \
+            --clientSecret "$PP_CLIENT_SECRET"
+          mkdir -p out
+          pac solution export --name "$SOLUTION" --path "out/$SOLUTION.zip" --async --overwrite
+          pac solution export --name "$SOLUTION" --path "out/${SOLUTION}_managed.zip" --managed --async --overwrite
+          pac auth clear
 
       # Unpack into readable XML/JSON files
       - uses: microsoft/powerplatform-actions/unpack-solution@v1
