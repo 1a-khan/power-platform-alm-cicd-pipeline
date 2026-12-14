@@ -24,16 +24,6 @@ jobs:
 
       - uses: microsoft/powerplatform-actions/actions-install@v1
 
-      # Version number traceable to the run: 1.0.0.<run>
-      - uses: microsoft/powerplatform-actions/set-online-solution-version@v1
-        with:
-          environment-url: ${{ vars.PP_DEV_URL }}
-          app-id: ${{ vars.PP_APP_ID }}
-          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
-          tenant-id: ${{ vars.PP_TENANT_ID }}
-          name: ${{ env.SOLUTION }}
-          version: 1.0.0.${{ github.run_number }}
-
       # Unmanaged and managed export, both needed for unpack "Both"
       - uses: microsoft/powerplatform-actions/export-solution@v1
         with:
@@ -63,6 +53,22 @@ jobs:
           solution-folder: solution/${{ env.SOLUTION }}
           solution-type: Both
           overwrite-files: true
+
+      # Version number traceable to the run: 1.0.0.<run>. Set in the unpacked files,
+      # not online: set-online-solution-version needs the tenant admin API, which the
+      # app may not use in this tenant (only Dataverse access as application user).
+      - name: Set export version
+        run: |
+          python3 - "1.0.0.${{ github.run_number }}" <<'PY'
+          import re, sys
+          from pathlib import Path
+          path = Path("solution/${{ env.SOLUTION }}/Other/Solution.xml")
+          xml = path.read_text(encoding="utf-8")
+          xml, n = re.subn(r"<Version>[^<]*</Version>", f"<Version>{sys.argv[1]}</Version>", xml, count=1)
+          if n != 1:
+              sys.exit(f"No <Version> element in {path}")
+          path.write_text(xml, encoding="utf-8")
+          PY
 
       # The repo is public: blank cached environment variable values (Tally secret,
       # real email addresses) in the flow definitions, then stop if anything
