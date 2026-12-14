@@ -6,12 +6,12 @@
       <LocalizedName description="Raumvergabe" languagecode="1033" />
     </LocalizedNames>
     <Descriptions />
-    <Version>1.0.0.5</Version>
+    <Version>1.0.0.6</Version>
     <Managed>2</Managed>
     <Publisher>
-      <UniqueName>miakit</UniqueName>
+      <UniqueName>ammadkhan</UniqueName>
       <LocalizedNames>
-        <LocalizedName description="MIAK IT" languagecode="1033" />
+        <LocalizedName description="Ammad Khan" languagecode="1033" />
       </LocalizedNames>
       <Descriptions />
       <EMailAddress xsi:nil="true"></EMailAddress>
