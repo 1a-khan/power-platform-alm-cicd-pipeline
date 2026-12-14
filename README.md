@@ -27,7 +27,7 @@ The form lives in Git, not only in Tally:
 | `tally/build_form.py` | Source of truth: pages, fields, validation, conditional logic, summary page |
 | `tally/form.json` | Generated API payload (`python3 tally/build_form.py`) |
 | `tally/deploy.py` | Creates the form on the first run, afterwards replaces it. `--target dev` (default) or `--target staging`. Saves the live form to `tally/export/backups/` before each update |
-| `tally/test_receiver.py` | Sends test webhooks to the receiver flow in Dev (`python3 tally/test_receiver.py --list`) |
+| `tally/test_receiver.py` | Tests the flows in Dev end to end: webhooks to the receiver flow, and (tests 9–10) the decision by email link and in the back office up to the result mail (`python3 tally/test_receiver.py --list`) |
 | `tally/export.py` | Saves the live form to `tally/export/form.live.json`, to catch changes made in the Tally editor |
 | `tally/compare.py` | Lists question differences between the live form and the code, after a change in the Tally editor |
 

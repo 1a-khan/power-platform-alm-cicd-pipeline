@@ -153,7 +153,7 @@ webhook, and the duplicate check on the submission ID makes retries safe.
 | `tally/deploy.py` | Replaces the Dev (`--target dev`) or Staging form with `form.json`; `--webhook` creates the webhook once | You (Dev), the deploy workflow (Staging) |
 | `tally/export.py` | Downloads the live Dev form to `tally/export/form.live.json` | You |
 | `tally/compare.py` | Lists question differences between the live form and the code | You |
-| `tally/test_receiver.py` | Sends 8 test webhooks to the **Dev** receiver flow (secret check, duplicates, errors, mail error) | You |
+| `tally/test_receiver.py` | Sends test webhooks to the **Dev** receiver flow: secret check, routing, duplicates, errors, mail error (1–8), and the full decision path to the result mail: approval by email link (9), rejection in the back office (10). 9–10 need the app sign-in and the decision URLs in `.env` | You |
 | `tools/dataverse.py` | Talks to Dataverse as the app through the Web API: `export` (from Dev), `import` (into Staging, with the Staging values and connections), `ensure-teams` | The workflows |
 | `tools/sanitize_solution.py` | Blanks values Power Automate caches in the flow files (Tally secret, email addresses, signed URLs) | The export workflow |
 | `tools/check_public.py` | Fails if a file contains real email addresses, environment URLs, `sig=` URLs, API keys or terms from the local `.public-denylist` | The workflows, and you before a commit |
