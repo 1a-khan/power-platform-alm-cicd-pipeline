@@ -38,6 +38,8 @@ jobs:
           __ADMIN_EMAIL__: ${{ vars.STAGING_ADMIN_EMAIL }}
           __APPROVER_LEITUNG__: ${{ vars.STAGING_APPROVER_LEITUNG }}
           __APPROVER_SACHBEARBEITUNG__: ${{ vars.STAGING_APPROVER_SACHBEARBEITUNG }}
+          __ENTSCHEIDUNG_URL__: ${{ secrets.STAGING_ENTSCHEIDUNG_URL }}
+          __BACKOFFICE_URL__: ${{ vars.STAGING_BACKOFFICE_URL }}
         run: |
           python3 - <<'PY'
           import os, re, sys

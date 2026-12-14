@@ -52,8 +52,8 @@ The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `
 Needed once before it runs:
 
 - Entra ID app registration with client secret, added as application user in init-demo and init-staging
-- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`
-- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`
+- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`, `STAGING_BACKOFFICE_URL`
+- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`, `STAGING_ENTSCHEIDUNG_URL` (URL of the decision flow in init-staging, known after the first import)
 - GitHub environment `staging`
 - Connections (Outlook, Dataverse) in init-staging, their IDs in `deploy/staging.settings.json`
 - After the first import: flows switched on, Staging form webhook set to the Staging flow URL

@@ -13,7 +13,14 @@ import json
 import sys
 from pathlib import Path
 
-SENSITIVE = {"raum_TallySecret", "raum_AdminEmail", "raum_ApproverLeitung", "raum_ApproverSachbearbeitung"}
+SENSITIVE = {
+    "raum_TallySecret",
+    "raum_AdminEmail",
+    "raum_ApproverLeitung",
+    "raum_ApproverSachbearbeitung",
+    "raum_EntscheidungUrl",  # signed flow URL (sig=)
+    "raum_BackofficeUrl",
+}
 
 
 def sanitize(path):

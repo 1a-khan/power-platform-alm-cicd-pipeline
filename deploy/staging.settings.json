@@ -19,6 +19,14 @@
     {
       "SchemaName": "raum_TallySecret",
       "Value": "__TALLY_SECRET__"
+    },
+    {
+      "SchemaName": "raum_EntscheidungUrl",
+      "Value": "__ENTSCHEIDUNG_URL__"
+    },
+    {
+      "SchemaName": "raum_BackofficeUrl",
+      "Value": "__BACKOFFICE_URL__"
     }
   ],
   "ConnectionReferences": [

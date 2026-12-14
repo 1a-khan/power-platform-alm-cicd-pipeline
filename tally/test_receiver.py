@@ -36,6 +36,7 @@ LABEL_PERSONEN = "personenzahl"
 LABEL_VON = "uhrzeit_von"
 LABEL_BIS = "uhrzeit_bis"
 LABEL_EMAIL = "email"
+LABEL_TITEL = "titel"
 
 
 def post(url, payload, secret=None):
@@ -100,6 +101,7 @@ def main():
         (5, "Same submission twice", "first 200 ok, second 200 duplicate, one Antrag"),
         (6, "End time before start time", "200 ok with Vorgangsnummer, Fehlerprotokoll VALIDIERUNG"),
         (7, "Broken field (Personenzahl 'abc')", "500, Fehlerprotokoll SPEICHERN, no Antrag"),
+        (8, "Mail error forced (#mailfehler in title)", "200 ok with Vorgangsnummer, Benachrichtigung Fehler, Fehlerprotokoll MAIL, admin mail"),
     ]
     if args.list:
         for n, name, expected in tests:
@@ -155,6 +157,11 @@ def main():
         elif n == 7:
             s, b, t = post(url, with_people(fresh(fixture, env, n), "abc"), secret)
             check(n, name, s, b, t, s == 500)
+        elif n == 8:
+            p = with_people(fresh(fixture, env, n), 40)
+            field(p, LABEL_TITEL)["value"] = "Testveranstaltung #mailfehler"
+            s, b, t = post(url, p, secret)
+            check(n, name, s, b, t, stored(s, b))
         print(f"     expected: {expected}")
 
     print(f"\n{sum(results)}/{len(results)} passed. Check Dataverse (Anträge, Fehlerprotokolle) and the mailbox for the rest.")
