@@ -78,7 +78,11 @@ jobs:
 
       # Backup before import: stage-and-upgrade deletes removed columns with their data,
       # and data is the one thing a git revert cannot bring back.
-      - uses: microsoft/powerplatform-actions/backup-environment@v1
+      # Needs the app registered as Power Platform management app (tenant admin right).
+      # Off until PP_BACKUP_ENABLED=true; without it, back up init-staging by hand first.
+      - name: Backup init-staging
+        if: vars.PP_BACKUP_ENABLED == 'true'
+        uses: microsoft/powerplatform-actions/backup-environment@v1
         with:
           environment-url: ${{ vars.PP_STAGING_URL }}
           app-id: ${{ vars.PP_APP_ID }}

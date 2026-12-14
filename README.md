@@ -44,7 +44,7 @@ init-staging (managed)  →  then the Tally Staging form (same form.json)
 | File | Purpose |
 |---|---|
 | `.github/workflows/export-solution.yml` | Sets version `1.0.0.<run>`, exports from Dev, unpacks into `solution/`, opens a pull request |
-| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging, imports the solution with the settings file, then deploys the Tally Staging form |
+| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging (if enabled), imports the solution with the settings file, then deploys the Tally Staging form |
 | `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets and email addresses are placeholders, filled in at runtime from GitHub |
 
 The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `true`.
@@ -55,9 +55,12 @@ The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `
 - **Solution:** a managed solution cannot be imported at a lower version than the one
   installed. A rollback is therefore a `git revert` deployed as a *new, higher* version
   (roll forward). The deploy workflow sets a new version on every run for this reason.
-- **Data:** `stage-and-upgrade` deletes removed columns including their data. The deploy
-  workflow backs up init-staging before every import ("Before Raumvergabe 1.0.x.y");
-  restore it in the Power Platform admin center if data was lost.
+- **Data:** `stage-and-upgrade` deletes removed columns including their data. With the
+  repository variable `PP_BACKUP_ENABLED=true`, the deploy workflow backs up init-staging
+  before every import ("Before Raumvergabe 1.0.x.y"). This needs the app registered as a
+  Power Platform management app (`pac admin application register`, tenant admin right).
+  Without it, back up init-staging by hand in the admin center before merging.
+  Restore in the Power Platform admin center if data was lost.
 - **Schema changes:** add-only first. Remove a field in two releases: stop using it,
   then delete the column later.
 
