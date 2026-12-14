@@ -25,19 +25,23 @@
       "Value": "__ENTSCHEIDUNG_URL__"
     },
     {
+      "SchemaName": "raum_EntscheidungPostUrl",
+      "Value": "__ENTSCHEIDUNG_POST_URL__"
+    },
+    {
       "SchemaName": "raum_BackofficeUrl",
       "Value": "__BACKOFFICE_URL__"
     }
   ],
   "ConnectionReferences": [
     {
-      "LogicalName": "TODO_from_pac_solution_create-settings",
-      "ConnectionId": "TODO_connection_id_in_init-staging",
+      "LogicalName": "raum_RaumvergabeOutlook",
+      "ConnectionId": "__CONN_OUTLOOK__",
       "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_office365"
     },
     {
-      "LogicalName": "TODO_from_pac_solution_create-settings",
-      "ConnectionId": "TODO_connection_id_in_init-staging",
+      "LogicalName": "new_sharedcommondataserviceforapps_c2204",
+      "ConnectionId": "__CONN_DATAVERSE__",
       "ConnectorId": "/providers/Microsoft.PowerApps/apis/shared_commondataserviceforapps"
     }
   ]

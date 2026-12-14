@@ -18,7 +18,8 @@ SENSITIVE = {
     "raum_AdminEmail",
     "raum_ApproverLeitung",
     "raum_ApproverSachbearbeitung",
-    "raum_EntscheidungUrl",  # signed flow URL (sig=)
+    "raum_EntscheidungUrl",  # signed flow URL (sig=), decision page (GET)
+    "raum_EntscheidungPostUrl",  # signed flow URL (sig=), saves the decision (POST)
     "raum_BackofficeUrl",
 }
 

@@ -52,10 +52,10 @@ The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `
 Needed once before it runs:
 
 - Entra ID app registration with client secret, added as application user in init-demo and init-staging
-- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`, `STAGING_BACKOFFICE_URL`
-- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`, `STAGING_ENTSCHEIDUNG_URL` (URL of the decision flow in init-staging, known after the first import)
+- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`, `STAGING_BACKOFFICE_URL`, `STAGING_CONN_OUTLOOK`, `STAGING_CONN_DATAVERSE` (connection IDs in init-staging)
+- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`, `STAGING_ENTSCHEIDUNG_URL` and `STAGING_ENTSCHEIDUNG_POST_URL` (trigger URLs of the flows "Entscheidung per Link" and "Entscheidung speichern" in init-staging, known after the first import)
 - GitHub environment `staging`
-- Connections (Outlook, Dataverse) in init-staging, their IDs in `deploy/staging.settings.json`
+- Connections (Outlook, Dataverse) in init-staging, their IDs as GitHub variables (connection references `raum_RaumvergabeOutlook`, `new_sharedcommondataserviceforapps_c2204`)
 - After the first import: flows switched on, Staging form webhook set to the Staging flow URL
 
 ## Public repo: no confidential data

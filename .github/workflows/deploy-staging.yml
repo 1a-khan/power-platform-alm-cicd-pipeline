@@ -39,7 +39,10 @@ jobs:
           __APPROVER_LEITUNG__: ${{ vars.STAGING_APPROVER_LEITUNG }}
           __APPROVER_SACHBEARBEITUNG__: ${{ vars.STAGING_APPROVER_SACHBEARBEITUNG }}
           __ENTSCHEIDUNG_URL__: ${{ secrets.STAGING_ENTSCHEIDUNG_URL }}
+          __ENTSCHEIDUNG_POST_URL__: ${{ secrets.STAGING_ENTSCHEIDUNG_POST_URL }}
           __BACKOFFICE_URL__: ${{ vars.STAGING_BACKOFFICE_URL }}
+          __CONN_OUTLOOK__: ${{ vars.STAGING_CONN_OUTLOOK }}
+          __CONN_DATAVERSE__: ${{ vars.STAGING_CONN_DATAVERSE }}
         run: |
           python3 - <<'PY'
           import os, re, sys
