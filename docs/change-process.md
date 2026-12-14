@@ -1,7 +1,8 @@
 # Making a change: Dev → Staging
 
 How a change to the form, the data model or a flow gets from Dev (init-demo) to Staging
-(init-staging), and how to undo it. Data model overview: [datamodel.md](datamodel.md).
+(init-staging), and how to undo it. Data model overview: [datamodel.md](datamodel.md); process and
+decision logic: [process.md](process.md).
 
 ```mermaid
 flowchart LR

@@ -1,5 +1,7 @@
 # Data model (Dataverse)
 
+Process and decision logic: [process.md](process.md).
+
 Three custom tables in the solution `Raumvergabe` (publisher prefix `raum`, choice values
 start at `880390000`). The source of truth is the exported solution in
 [`solution/Raumvergabe/`](../solution/Raumvergabe/); this page is an overview of it.

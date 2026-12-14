@@ -2,6 +2,8 @@
 
 Room booking request process: Tally form → Power Automate → Dataverse → approval → result email, with error log.
 
+How a request is decided (≤ 100 people: Sachbearbeitung in the back office; > 100: Leitung by email link) and what happens on errors: [docs/process.md](docs/process.md).
+
 ## Structure
 
 | Path | Content |
@@ -12,7 +14,7 @@ Room booking request process: Tally form → Power Automate → Dataverse → ap
 | `.github/workflows/` | Pipeline Dev → Staging |
 | `deploy/` | Staging settings (placeholders) and teams |
 | `tools/` | Pipeline helpers: Dataverse Web API, sanitizer, confidential-data check |
-| `docs/` | [Making a change: Dev → Staging](docs/change-process.md), [data model](docs/datamodel.md) |
+| `docs/` | [Process and decision logic](docs/process.md), [data model](docs/datamodel.md), [making a change: Dev → Staging](docs/change-process.md) |
 
 ## Setup
 
