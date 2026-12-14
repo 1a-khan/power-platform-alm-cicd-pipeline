@@ -114,7 +114,7 @@
             "field": {
               "uuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0",
               "type": "INPUT_FIELD",
-              "questionType": "DROPDOWN_OPTION",
+              "questionType": "DROPDOWN",
               "blockGroupUuid": "692912d5-6a39-58c5-a0bf-2b0d9569dcb0",
               "title": "Veranstaltungsart"
             },
@@ -125,7 +125,7 @@
             "field": {
               "uuid": "282f0d35-a94e-5564-89a9-cde7e83681f2",
               "type": "INPUT_FIELD",
-              "questionType": "MULTIPLE_CHOICE_OPTION",
+              "questionType": "MULTIPLE_CHOICE",
               "blockGroupUuid": "282f0d35-a94e-5564-89a9-cde7e83681f2",
               "title": "Kommerzielle Veranstaltung"
             },

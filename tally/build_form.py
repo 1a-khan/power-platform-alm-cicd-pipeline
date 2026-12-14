@@ -101,15 +101,17 @@ def options(key, label, option_type, group_type, texts, required=True, extra=Non
             **(extra or {}),
         }
         add(f"q:{key}:option:{t}", option_type, group_type, payload, group=group)
-    questions[key] = {"group": group, "type": option_type, "title": label}
+    questions[key] = {"group": group, "type": option_type, "title": label, "mention_type": group_type}
 
 
-def field(key):
+def field(key, mention=False):
+    """Field reference. Conditional logic needs the option type (MULTIPLE_CHOICE_OPTION);
+    a summary mention needs the group type (MULTIPLE_CHOICE), else it shows option IDs."""
     q = questions[key]
     return {
         "uuid": q["group"],
         "type": "INPUT_FIELD",
-        "questionType": q["type"],
+        "questionType": q.get("mention_type", q["type"]) if mention else q["type"],
         "blockGroupUuid": q["group"],
         "title": q["title"],
     }
@@ -122,7 +124,7 @@ def summary_line(key, label, default="–"):
     add(f"summary:{key}", "TEXT", "TEXT", {"html": html})
     # Tally keeps all mentions of the form in the FORM_TITLE block.
     blocks[0]["payload"].setdefault("mentions", []).append(
-        {"uuid": mention_uuid, "field": field(key), "defaultValue": default}
+        {"uuid": mention_uuid, "field": field(key, mention=True), "defaultValue": default}
     )
 
 
