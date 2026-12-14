@@ -108,6 +108,16 @@ jobs:
             --settings out/staging.settings.json
           rm -f out/staging.settings.json   # holds secrets; not needed after the import
 
+      # Teams are data, not solution components: create them (with their roles) if missing.
+      # The receiver flow assigns each Antrag to "Team Leitung" or "Team Sachbearbeitung".
+      - name: Ensure teams in init-staging
+        env:
+          PP_URL: ${{ vars.PP_STAGING_URL }}
+          PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
+          PP_APP_ID: ${{ vars.PP_APP_ID }}
+          PP_CLIENT_SECRET: ${{ secrets.PP_CLIENT_SECRET }}
+        run: python3 tools/dataverse.py ensure-teams deploy/teams.json
+
       # Only after the flow is in place: the matching form version
       - name: Deploy Tally Staging form
         env:

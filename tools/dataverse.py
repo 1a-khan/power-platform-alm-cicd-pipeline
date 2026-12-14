@@ -3,6 +3,7 @@
     python3 tools/dataverse.py export Raumvergabe out/Raumvergabe.zip [--managed]
     python3 tools/dataverse.py import Raumvergabe out/Raumvergabe_managed.zip \
         --settings out/staging.settings.json [--dry-run]
+    python3 tools/dataverse.py ensure-teams deploy/teams.json [--dry-run]
 
 import: first install = ImportSolutionAsync, later = StageAndUpgradeAsync
 (components deleted in Dev are removed in the target, including column data).
@@ -196,6 +197,51 @@ def import_(args):
     print(f"Imported: {args.solution} {now[0]['version'] if now else '?'}")
 
 
+def odata_str(value):
+    return value.replace("'", "''")
+
+
+def ensure_teams(args):
+    """Create the owner teams (root business unit) and give them their security roles.
+    Idempotent: existing teams and role assignments are left as they are."""
+    with open(args.file, encoding="utf-8") as f:
+        teams = json.load(f)["Teams"]
+    for t in teams:
+        print(f"  {t['Name']}: roles {', '.join(t['Roles'])}")
+    if args.dry_run:
+        print("Dry run: nothing sent.")
+        return
+
+    url = env("PP_URL")
+    token = get_token(url)
+    root = get(url, token, "businessunits?$select=businessunitid&$filter=_parentbusinessunitid_value eq null")["value"][0]["businessunitid"]
+    me = get(url, token, "WhoAmI")["UserId"]
+    for t in teams:
+        found = get(url, token, f"teams?$select=teamid&$filter=name eq '{odata_str(t['Name'])}' and teamtype eq 0")["value"]
+        if found:
+            team_id = found[0]["teamid"]
+            print(f"{t['Name']}: exists")
+        else:
+            call(url, token, "teams", {
+                "name": t["Name"],
+                "teamtype": 0,  # owner team: can own records
+                "businessunitid@odata.bind": f"/businessunits({root})",
+                "administratorid@odata.bind": f"/systemusers({me})",
+            })
+            team_id = get(url, token, f"teams?$select=teamid&$filter=name eq '{odata_str(t['Name'])}' and teamtype eq 0")["value"][0]["teamid"]
+            print(f"{t['Name']}: created")
+        assigned = {r["name"] for r in get(url, token, f"teams({team_id})/teamroles_association?$select=name")["value"]}
+        for role in t["Roles"]:
+            if role in assigned:
+                continue
+            hits = get(url, token, f"roles?$select=roleid&$filter=name eq '{odata_str(role)}' and _businessunitid_value eq {root}")["value"]
+            if not hits:
+                sys.exit(f"Security role '{role}' not found in the root business unit (solution imported?)")
+            call(url, token, f"teams({team_id})/teamroles_association/$ref",
+                 {"@odata.id": f"{url.rstrip('/')}{API}roles({hits[0]['roleid']})"})
+            print(f"{t['Name']}: role '{role}' assigned")
+
+
 def main():
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command", required=True)
@@ -210,6 +256,10 @@ def main():
     p.add_argument("--settings", help="deployment settings file (pac format)")
     p.add_argument("--dry-run", action="store_true", help="only show what would be imported")
     p.set_defaults(func=import_)
+    p = sub.add_parser("ensure-teams")
+    p.add_argument("file", help="deploy/teams.json")
+    p.add_argument("--dry-run", action="store_true")
+    p.set_defaults(func=ensure_teams)
     args = parser.parse_args()
     args.func(args)
 

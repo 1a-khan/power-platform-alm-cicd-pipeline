@@ -44,8 +44,9 @@ init-staging (managed)  →  then the Tally Staging form (same form.json)
 | File | Purpose |
 |---|---|
 | `.github/workflows/export-solution.yml` | Exports from Dev, unpacks into `solution/`, sets version `1.0.0.<run>` in the files, opens a pull request |
-| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging (if enabled), imports the solution through the Dataverse Web API (`tools/dataverse.py`) with the settings file, then deploys the Tally Staging form |
+| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging (if enabled), imports the solution through the Dataverse Web API (`tools/dataverse.py`) with the settings file, creates missing teams, then deploys the Tally Staging form |
 | `tools/dataverse.py` | Solution export and import through the Dataverse Web API, signed in as the app (client credentials) |
+| `deploy/teams.json` | Owner teams with their security roles. Teams are data, not solution components, so the deploy creates them after the import if they are missing |
 | `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets and email addresses are placeholders, filled in at runtime from GitHub |
 
 The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `true`.

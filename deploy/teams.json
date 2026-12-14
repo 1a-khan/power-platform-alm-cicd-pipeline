@@ -1,0 +1,7 @@
+{
+  "_comment": "Owner teams the flows assign Anträge to (found by name). Teams are data, not solution components, so the pipeline creates them in each target environment after the import.",
+  "Teams": [
+    {"Name": "Team Sachbearbeitung", "Roles": ["Raumvergabe Sachbearbeitung"]},
+    {"Name": "Team Leitung", "Roles": ["Raumvergabe Leitung"]}
+  ]
+}
