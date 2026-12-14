@@ -1,6 +1,7 @@
 # Deploy to Staging after a merge to main:
-#   1. Power Platform: new version number, backup of init-staging, then the managed
-#      solution into init-staging (data model and flows first)
+#   1. Power Platform: new version number, managed package (offline), backup of
+#      init-staging (if enabled), then import via the Dataverse Web API
+#      (data model and flows first)
 #   2. Tally: the same form.json into the Staging form
 #
 # Off until the setup exists: set the repository variable PIPELINE_ENABLED=true.
@@ -91,19 +92,21 @@ jobs:
           backup-label: "Before ${{ env.SOLUTION }} ${{ steps.version.outputs.version }}"
           notes: "Commit ${{ github.sha }}, run ${{ github.run_id }}"
 
-      - uses: microsoft/powerplatform-actions/import-solution@v1
-        with:
-          environment-url: ${{ vars.PP_STAGING_URL }}
-          app-id: ${{ vars.PP_APP_ID }}
-          client-secret: ${{ secrets.PP_CLIENT_SECRET }}
-          tenant-id: ${{ vars.PP_TENANT_ID }}
-          solution-file: out/${{ env.SOLUTION }}_managed.zip
-          use-deployment-settings-file: true
-          deployment-settings-file: out/staging.settings.json
-          stage-and-upgrade: true   # also removes components deleted in Dev (column data too)
-          force-overwrite: true
-          publish-changes: true
-          run-asynchronously: true
+      # Import through the Dataverse Web API (tools/dataverse.py), not the import action:
+      # the action resolves the environment through the tenant admin API, which the app
+      # may not use in this tenant. First install = ImportSolutionAsync, later
+      # StageAndUpgradeAsync (also removes components deleted in Dev, column data too).
+      # Environment variable values and connection references come from the settings file.
+      - name: Import into init-staging
+        env:
+          PP_URL: ${{ vars.PP_STAGING_URL }}
+          PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
+          PP_APP_ID: ${{ vars.PP_APP_ID }}
+          PP_CLIENT_SECRET: ${{ secrets.PP_CLIENT_SECRET }}
+        run: |
+          python3 tools/dataverse.py import "$SOLUTION" "out/${SOLUTION}_managed.zip" \
+            --settings out/staging.settings.json
+          rm -f out/staging.settings.json   # holds secrets; not needed after the import
 
       # Only after the flow is in place: the matching form version
       - name: Deploy Tally Staging form

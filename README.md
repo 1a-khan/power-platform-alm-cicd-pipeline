@@ -44,10 +44,17 @@ init-staging (managed)  →  then the Tally Staging form (same form.json)
 | File | Purpose |
 |---|---|
 | `.github/workflows/export-solution.yml` | Exports from Dev, unpacks into `solution/`, sets version `1.0.0.<run>` in the files, opens a pull request |
-| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging (if enabled), imports the solution with the settings file, then deploys the Tally Staging form |
+| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging (if enabled), imports the solution through the Dataverse Web API (`tools/dataverse.py`) with the settings file, then deploys the Tally Staging form |
+| `tools/dataverse.py` | Solution export and import through the Dataverse Web API, signed in as the app (client credentials) |
 | `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets and email addresses are placeholders, filled in at runtime from GitHub |
 
 The deploy workflow is off until the repository variable `PIPELINE_ENABLED` is `true`.
+
+**Why the Web API and not the Microsoft actions or pac:** the powerplatform-actions and
+`pac auth create` look up the environment through the Power Platform admin API. A service
+principal may only call it when it is registered as a management app, which needs a tenant
+admin role. The Web API only needs the app as application user in each environment, so
+export and import go through `tools/dataverse.py`. Packing and unpacking run offline with pac.
 
 ### Rollback
 
