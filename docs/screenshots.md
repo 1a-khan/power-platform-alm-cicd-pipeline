@@ -4,7 +4,7 @@ The running project on 14–15 December 2026.
 
 The environments were called `init-demo` and `init-staging` at that time. The repo now uses the
 neutral names `raum-dev` and `raum-staging`, so the names were edited in the screenshots to
-match. The flow owner is covered, and some pictures are cropped.
+match. The flow owner and the old publisher name are covered, and some pictures are cropped.
 
 ## Pipeline
 
@@ -21,6 +21,10 @@ skipped because it needs a tenant admin right (see [README](../README.md#rollbac
 
 ![Export run 6](project-screenshots/01c-github-dev-export-run-6.jpg)
 
+**The export as a pull request:** the solution change as a readable diff
+
+![Pull request 2, files changed](project-screenshots/01d-github-pr-2-files-changed.jpg)
+
 ## Power Platform
 
 **Dev: unmanaged solution**
@@ -34,6 +38,11 @@ skipped because it needs a tenant admin right (see [README](../README.md#rollbac
 **The six flows**
 
 ![Cloud flows in Dev](project-screenshots/03b-dev-six-cloud-flows.jpg)
+
+**Flow "Antrag Eingang (Tally)":** check the secret, save, answer Tally, then process. Saving and
+processing each have their own error branch.
+
+![Flow Antrag Eingang in the designer](project-screenshots/03c-dev-flow-antrag-eingang.jpg)
 
 **Back office app** with test requests
 
