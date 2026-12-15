@@ -1,6 +1,6 @@
 # Deploy to Staging after a merge to main:
 #   1. Power Platform: new version number, managed package (offline), backup of
-#      init-staging (if enabled), then import via the Dataverse Web API
+#      raum-staging (if enabled), then import via the Dataverse Web API
 #      (data model and flows first)
 #   2. Tally: the same form.json into the Staging form
 #
@@ -81,8 +81,8 @@ jobs:
       # Backup before import: stage-and-upgrade deletes removed columns with their data,
       # and data is the one thing a git revert cannot bring back.
       # Needs the app registered as Power Platform management app (tenant admin right).
-      # Off until PP_BACKUP_ENABLED=true; without it, back up init-staging by hand first.
-      - name: Backup init-staging
+      # Off until PP_BACKUP_ENABLED=true; without it, back up raum-staging by hand first.
+      - name: Backup raum-staging
         if: vars.PP_BACKUP_ENABLED == 'true'
         uses: microsoft/powerplatform-actions/backup-environment@v1
         with:
@@ -98,7 +98,7 @@ jobs:
       # may not use in this tenant. First install = ImportSolutionAsync, later
       # StageAndUpgradeAsync (also removes components deleted in Dev, column data too).
       # Environment variable values and connection references come from the settings file.
-      - name: Import into init-staging
+      - name: Import into raum-staging
         env:
           PP_URL: ${{ vars.PP_STAGING_URL }}
           PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}
@@ -111,7 +111,7 @@ jobs:
 
       # Teams are data, not solution components: create them (with their roles) if missing.
       # The receiver flow assigns each Antrag to "Team Leitung" or "Team Sachbearbeitung".
-      - name: Ensure teams in init-staging
+      - name: Ensure teams in raum-staging
         env:
           PP_URL: ${{ vars.PP_STAGING_URL }}
           PP_TENANT_ID: ${{ vars.PP_TENANT_ID }}

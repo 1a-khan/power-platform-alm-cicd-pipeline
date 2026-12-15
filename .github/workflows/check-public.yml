@@ -5,9 +5,25 @@ on:
   push:
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
+  # Personal and environment data: email addresses, Dataverse URLs,
+  # signed trigger URLs, Tally API keys (tools/check_public.py)
   check:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - run: python3 tools/check_public.py
+
+  # Generic secrets (cloud keys, tokens, private keys) in the whole Git history
+  secrets:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: gitleaks/gitleaks-action@v2
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

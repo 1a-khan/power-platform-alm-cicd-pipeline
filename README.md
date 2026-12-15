@@ -42,19 +42,19 @@ Step by step for form, data model and flow changes: [docs/change-process.md](doc
 Data model: [docs/datamodel.md](docs/datamodel.md) (Mermaid diagram). How to make and roll out a change: [docs/change-process.md](docs/change-process.md).
 
 ```
-init-demo (Dev, unmanaged)
+raum-dev (Dev, unmanaged)
    │  export-solution.yml   manual: Actions → "Export solution from Dev"
    ▼
 solution/Raumvergabe/       pull request with readable diff
    │  deploy-staging.yml    automatic after merge to main
    ▼
-init-staging (managed)  →  then the Tally Staging form (same form.json)
+raum-staging (managed)  →  then the Tally Staging form (same form.json)
 ```
 
 | File | Purpose |
 |---|---|
 | `.github/workflows/export-solution.yml` | Exports from Dev, unpacks into `solution/`, sets version `1.0.0.<run>` in the files, opens a pull request |
-| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up init-staging (if enabled), imports the solution through the Dataverse Web API (`tools/dataverse.py`) with the settings file, creates missing teams, then deploys the Tally Staging form |
+| `.github/workflows/deploy-staging.yml` | Sets version `1.0.<run>.<attempt>`, packs the managed solution, backs up raum-staging (if enabled), imports the solution through the Dataverse Web API (`tools/dataverse.py`) with the settings file, creates missing teams, then deploys the Tally Staging form |
 | `tools/dataverse.py` | Solution export and import through the Dataverse Web API, signed in as the app (client credentials) |
 | `deploy/teams.json` | Owner teams with their security roles. Teams are data, not solution components, so the deploy creates them after the import if they are missing |
 | `deploy/staging.settings.json` | Environment variable values and connection references for Staging. Secrets and email addresses are placeholders, filled in at runtime from GitHub |
@@ -74,21 +74,21 @@ export and import go through `tools/dataverse.py`. Packing and unpacking run off
   installed. A rollback is therefore a `git revert` deployed as a *new, higher* version
   (roll forward). The deploy workflow sets a new version on every run for this reason.
 - **Data:** `stage-and-upgrade` deletes removed columns including their data. With the
-  repository variable `PP_BACKUP_ENABLED=true`, the deploy workflow backs up init-staging
+  repository variable `PP_BACKUP_ENABLED=true`, the deploy workflow backs up raum-staging
   before every import ("Before Raumvergabe 1.0.x.y"). This needs the app registered as a
   Power Platform management app (`pac admin application register`, tenant admin right).
-  Without it, back up init-staging by hand in the admin center before merging.
+  Without it, back up raum-staging by hand in the admin center before merging.
   Restore in the Power Platform admin center if data was lost.
 - **Schema changes:** add-only first. Remove a field in two releases: stop using it,
   then delete the column later.
 
 Needed once before it runs:
 
-- Entra ID app registration with client secret, added as application user in init-demo and init-staging
-- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`, `STAGING_BACKOFFICE_URL`, `STAGING_CONN_OUTLOOK`, `STAGING_CONN_DATAVERSE` (connection IDs in init-staging)
-- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`, `STAGING_ENTSCHEIDUNG_URL` and `STAGING_ENTSCHEIDUNG_POST_URL` (trigger URLs of the flows "Entscheidung per Link" and "Entscheidung speichern" in init-staging, known after the first import)
+- Entra ID app registration with client secret, added as application user in raum-dev and raum-staging
+- GitHub variables: `PP_APP_ID`, `PP_TENANT_ID`, `PP_DEV_URL`, `PP_STAGING_URL`, `TALLY_FORM_ID_STAGING`, `PIPELINE_ENABLED`, `STAGING_ADMIN_EMAIL`, `STAGING_APPROVER_LEITUNG`, `STAGING_APPROVER_SACHBEARBEITUNG`, `STAGING_BACKOFFICE_URL`, `STAGING_CONN_OUTLOOK`, `STAGING_CONN_DATAVERSE` (connection IDs in raum-staging)
+- GitHub secrets: `PP_CLIENT_SECRET`, `TALLY_API_KEY`, `TALLY_WEBHOOK_SECRET_STAGING`, `STAGING_ENTSCHEIDUNG_URL` and `STAGING_ENTSCHEIDUNG_POST_URL` (trigger URLs of the flows "Entscheidung per Link" and "Entscheidung speichern" in raum-staging, known after the first import)
 - GitHub environment `staging`
-- Connections (Outlook, Dataverse) in init-staging, their IDs as GitHub variables (connection references `raum_RaumvergabeOutlook`, `new_sharedcommondataserviceforapps_c2204`)
+- Connections (Outlook, Dataverse) in raum-staging, their IDs as GitHub variables (connection references `raum_RaumvergabeOutlook`, `new_sharedcommondataserviceforapps_c2204`)
 - After the first import: flows switched on, Staging form webhook set to the Staging flow URL
 
 ## Public repo: no confidential data
@@ -101,4 +101,7 @@ This repo is public. Secrets, real email addresses, tenant and environment IDs s
 | `deploy/staging.settings.json` | Contains placeholders; the pipeline fills them in from GitHub variables and secrets |
 | `tools/sanitize_solution.py` | Runs after every solution export. Power Automate caches environment variable values inside the flow definition; this blanks the Tally secret and email addresses before they reach Git |
 | `tools/check_public.py` | Fails on email addresses, environment URLs, signed trigger URLs and API keys. Runs in the export workflow and on every push |
+| gitleaks (`check-public.yml`) | Scans the whole Git history for generic secrets (cloud keys, tokens, private keys) on every push and pull request |
+| `.pre-commit-config.yaml` | Runs gitleaks and `check_public.py` locally before each commit (`pip install pre-commit && pre-commit install`) |
+| GitHub push protection | Blocks a push that contains a known secret format before it reaches the repo |
 

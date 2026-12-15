@@ -1,4 +1,4 @@
-"""Send test webhooks to the receiver flow "Antrag Eingang (Tally)" in Dev (init-demo).
+"""Send test webhooks to the receiver flow "Antrag Eingang (Tally)" in Dev (raum-dev).
 
     python3 tally/test_receiver.py              # all tests
     python3 tally/test_receiver.py --only 1,5   # some tests
@@ -9,7 +9,7 @@ from .env. There is no Staging option (Staging runs cost money and are tested
 once through the pipeline). The URL and the secret are never printed.
 
 Tests 3-7 need a real webhook body from the Dev form, with mock data only:
-open a run of the flow in init-demo, copy the trigger body, and save it as
+open a run of the flow in raum-dev, copy the trigger body, and save it as
 
     tally/fixtures/submission.local.json   (ignored by Git)
 
@@ -18,7 +18,7 @@ Mails go to the address in the fixture; set TALLY_TEST_EMAIL in .env to
 override it with your own address.
 
 Tests 9 and 10 follow a request through the decision to the result mail, and
-tests 3 and 4 also check the routing. They read Dataverse in init-demo as the
+tests 3 and 4 also check the routing. They read Dataverse in raum-dev as the
 pipeline app and call the decision flows like the mail button does. They need
 in .env (never printed):
 
@@ -113,7 +113,7 @@ LINK_KEYS = ("RAUM_ENTSCHEIDUNG_URL_DEV", "RAUM_ENTSCHEIDUNG_POST_URL_DEV")
 
 
 class Dev:
-    """Read and update Dataverse in init-demo as the pipeline app."""
+    """Read and update Dataverse in raum-dev as the pipeline app."""
 
     def __init__(self, env):
         for k in DV_KEYS[1:]:
@@ -174,7 +174,7 @@ def invalid(html):
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Test the receiver flow in Dev (init-demo).")
+    parser = argparse.ArgumentParser(description="Test the receiver flow in Dev (raum-dev).")
     parser.add_argument("--only", help="comma-separated test numbers, e.g. 1,5")
     parser.add_argument("--list", action="store_true", help="list the tests and exit")
     args = parser.parse_args()
