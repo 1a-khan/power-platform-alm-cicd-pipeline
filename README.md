@@ -3,6 +3,17 @@
 Room booking request process: Tally form → Power Automate → Dataverse → approval → result email, with error log.
 Form, data model and flows live in Git and move from Dev to Staging through GitHub Actions, with versioning, roll-forward rollback and a secret scan on every push.
 
+## What this project shows
+
+| Before | Here |
+|---|---|
+| **Tally forms had no version control.** Changes were made directly in the editor: no history, no review, no way back | **Form as code.** The form is built from `tally/build_form.py`, reviewed as a diff and deployed by script. Dev and Staging get the same `form.json`. Changes made in the editor are found with `export.py` and `compare.py` |
+| **Power Platform solutions were moved by hand** in the GUI: export, download, import | **Migration through GitHub.** The solution is exported from Dev into a pull request, reviewed, merged, and then imported into Staging as a managed solution |
+
+**Scope:** the pipeline covers Dev → Staging. There is no production environment, because of license limits in this test project. Production would be a further deploy stage with its own settings, secrets and approval; that stage is not built here.
+
+## Process
+
 ```mermaid
 flowchart LR
     U([Applicant]) -->|fills in| T[Tally form]
