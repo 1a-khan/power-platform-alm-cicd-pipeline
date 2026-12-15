@@ -1,6 +1,20 @@
-# Raumvergabe – Testprojekt
+# Power Platform ALM: CI/CD pipeline for a Tally + Power Automate solution
 
 Room booking request process: Tally form → Power Automate → Dataverse → approval → result email, with error log.
+Form, data model and flows live in Git and move from Dev to Staging through GitHub Actions, with versioning, roll-forward rollback and a secret scan on every push.
+
+```mermaid
+flowchart LR
+    U([Applicant]) -->|fills in| T[Tally form]
+    T -->|webhook + secret| F1[Flow: Antrag Eingang]
+    F1 -->|validate, deduplicate| D[(Dataverse<br/>raum_antrag)]
+    D -->|≤ 100 people| S[Sachbearbeitung<br/>back office app]
+    D -->|> 100 people| L[Leitung<br/>decision by email link]
+    S --> R[Flow: Ergebnis senden]
+    L --> R
+    R -->|result email| U
+    F1 -.->|on error| E[(Fehlerprotokoll)]
+```
 
 How a request is decided (≤ 100 people: Sachbearbeitung in the back office; > 100: Leitung by email link) and what happens on errors: [docs/process.md](docs/process.md).
 
@@ -41,14 +55,27 @@ Step by step for form, data model and flow changes: [docs/change-process.md](doc
 
 Data model: [docs/datamodel.md](docs/datamodel.md) (Mermaid diagram). How to make and roll out a change: [docs/change-process.md](docs/change-process.md).
 
-```
-raum-dev (Dev, unmanaged)
-   │  export-solution.yml   manual: Actions → "Export solution from Dev"
-   ▼
-solution/Raumvergabe/       pull request with readable diff
-   │  deploy-staging.yml    automatic after merge to main
-   ▼
-raum-staging (managed)  →  then the Tally Staging form (same form.json)
+```mermaid
+flowchart TB
+    subgraph DEV["raum-dev (Dev, unmanaged)"]
+        MK[Change tables, columns, flows<br/>in the solution Raumvergabe]
+    end
+    subgraph GH["GitHub"]
+        EX["export-solution.yml (manual)<br/>export via Dataverse Web API · pac unpack<br/>sanitize · version 1.0.0.run"]
+        PR[Pull request<br/>readable XML/JSON diff]
+        CK{"check-public.yml<br/>check_public.py + gitleaks"}
+        MG[Merge to main]
+        DP["deploy-staging.yml<br/>version 1.0.run.attempt · pack managed<br/>settings from GitHub secrets"]
+    end
+    subgraph STG["raum-staging (managed)"]
+        BK[Backup, optional]
+        IM[Import via Dataverse Web API]
+        TM[Create missing owner teams]
+        TF[Deploy Tally staging form<br/>same form.json]
+    end
+    MK --> EX --> PR --> CK
+    CK -->|pass| MG --> DP --> BK --> IM --> TM --> TF
+    CK -->|finding| X[Blocked]
 ```
 
 | File | Purpose |
