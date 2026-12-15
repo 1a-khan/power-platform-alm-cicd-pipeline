@@ -1,4 +1,4 @@
-# Export the solution from Dev (init-demo) into Git as a pull request.
+# Export the solution from Dev (raum-dev) into Git as a pull request.
 # Run it by hand: Actions → "Export solution from Dev" → Run workflow.
 name: Export solution from Dev
 
@@ -88,4 +88,4 @@ jobs:
           git commit -m "Export ${SOLUTION} 1.0.0.${{ github.run_number }}: ${MESSAGE}"
           git push origin "$branch"
           gh pr create --title "Solution export: ${MESSAGE}" \
-                       --body "Exported from init-demo, version 1.0.0.${{ github.run_number }}."
+                       --body "Exported from raum-dev, version 1.0.0.${{ github.run_number }}."

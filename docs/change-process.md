@@ -1,12 +1,12 @@
 # Making a change: Dev → Staging
 
-How a change to the form, the data model or a flow gets from Dev (init-demo) to Staging
-(init-staging), and how to undo it. Data model overview: [datamodel.md](datamodel.md); process and
+How a change to the form, the data model or a flow gets from Dev (raum-dev) to Staging
+(raum-staging), and how to undo it. Data model overview: [datamodel.md](datamodel.md); process and
 decision logic: [process.md](process.md).
 
 ```mermaid
 flowchart LR
-    subgraph Dev["Dev (init-demo)"]
+    subgraph Dev["Dev (raum-dev)"]
         A["Change tables / flows<br/>in the solution"]
         B["Change the form in<br/>tally/build_form.py"]
         C["Test: test_receiver.py<br/>+ one form submission"]
@@ -15,7 +15,7 @@ flowchart LR
         D["Export workflow<br/>→ pull request"]
         E["Review + merge"]
     end
-    subgraph Staging["Staging (init-staging)"]
+    subgraph Staging["Staging (raum-staging)"]
         F["Deploy workflow:<br/>import → teams → Tally form"]
         G["One manual test"]
     end
@@ -40,13 +40,13 @@ flowchart LR
 
 | # | Step | Where / command |
 |---|---|---|
-| 1 | Change tables, columns, choices, flows | Maker portal, init-demo, **opened from the solution "Raumvergabe"** (otherwise the change is not exported) |
+| 1 | Change tables, columns, choices, flows | Maker portal, raum-dev, **opened from the solution "Raumvergabe"** (otherwise the change is not exported) |
 | 2 | Change the form | `tally/build_form.py`, then `python3 tally/build_form.py` and `python3 tally/deploy.py --target dev` |
 | 3 | Test in Dev | `python3 tally/test_receiver.py`, plus one submission through the Dev form |
 | 4 | Export the solution | `gh workflow run export-solution.yml -f message="what changed"` (or Actions → "Export solution from Dev" → Run workflow). Creates a pull request `Solution export: …` |
 | 5 | Add the form change to the same pull request | `git fetch && git checkout export/run-<n>`, commit `tally/build_form.py` and `tally/form.json`, push |
 | 6 | Review | Pull request diff: does it contain only what you meant to change? The check "Check for confidential data" must be green |
-| 7 | Back up Staging | Power Platform admin center → Environments → init-staging → Backup + Restore → Create backup (the automatic backup needs a tenant admin right, see README) |
+| 7 | Back up Staging | Power Platform admin center → Environments → raum-staging → Backup + Restore → Create backup (the automatic backup needs a tenant admin right, see README) |
 | 8 | Merge | Merge the pull request by hand. `deploy-staging` then runs on its own: version number → managed package → import (stage and upgrade) → teams → Tally Staging form |
 | 9 | Check Staging | Run finished green; "Tägliche Eskalation" still **Off**; one form submission through the Staging form (each flow run in Staging costs money) |
 
@@ -100,7 +100,7 @@ without it Tally sends the visible title as the field key.
 
 ### New question checklist
 
-1. Dataverse: new **optional** column in the solution (init-demo).
+1. Dataverse: new **optional** column in the solution (raum-dev).
 2. Flow "Antrag Eingang (Tally)": read it with the field name (`/r/f[label="<name>"]/value`) and
    map it to the column. A missing field gives an empty value, so the flow works before and
    after the form change.
@@ -110,7 +110,7 @@ without it Tally sends the visible title as the field key.
 
 ## Changing the data model
 
-**Where:** in the maker portal (make.powerapps.com → init-demo → Solutions → Raumvergabe), or
+**Where:** in the maker portal (make.powerapps.com → raum-dev → Solutions → Raumvergabe), or
 through the Dataverse Web API with the header `MSCRM.SolutionUniqueName: Raumvergabe` (how the
 model was first built, see [`dataverse/schema/`](../dataverse/schema/)).
 

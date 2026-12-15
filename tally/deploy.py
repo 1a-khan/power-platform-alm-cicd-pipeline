@@ -7,8 +7,8 @@
 Each target has its own form, its own form id and its own webhook:
 
     target    form id variable         webhook goes to
-    dev       TALLY_FORM_ID_DEV        flow in init-demo
-    staging   TALLY_FORM_ID_STAGING    flow in init-staging
+    dev       TALLY_FORM_ID_DEV        flow in raum-dev
+    staging   TALLY_FORM_ID_STAGING    flow in raum-staging
 
 Both get the same form.json from the same commit.
 

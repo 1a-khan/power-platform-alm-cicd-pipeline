@@ -8,7 +8,7 @@
 # ---------------------------------------------------------------------------
 # Personal and environment data (stays local)
 # ---------------------------------------------------------------------------
-# Interview email
+# Local documents
 *.pdf
 # Tenant IDs, environment URLs, billing details
 PLATFORM-SETUP.md

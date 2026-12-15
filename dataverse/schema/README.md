@@ -1,7 +1,7 @@
 # Dataverse data model: creation requests
 
 The 54 Dataverse Web API requests that created the data model in the Dev
-environment (init-demo) on 13.12.2026, in the order they were sent. Each file
+environment (raum-dev) on 13.12.2026, in the order they were sent. Each file
 holds the method, the path (relative to `/api/data/v9.2/`) and the request body.
 Every request was sent with the header `MSCRM.SolutionUniqueName: Raumvergabe`,
 so each component belongs to the solution.
