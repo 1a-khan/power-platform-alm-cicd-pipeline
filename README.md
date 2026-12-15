@@ -12,7 +12,7 @@ Form, data model and flows live in Git and move from Dev to Staging through GitH
 
 **Scope:** the pipeline covers Dev → Staging. There is no production environment, because of license limits in this test project. Production would be a further deploy stage with its own settings, secrets and approval; that stage is not built here.
 
-Screenshots of the running project: [docs/screenshots.md](docs/screenshots.md).
+**Status:** the Dev and Staging environments were shut down on 15 December 2026, and the pipeline is switched off. The repo shows the finished state; running it again needs new environments and the setup described under [Pipeline](#pipeline-dev--staging). Screenshots of the running project: [docs/screenshots.md](docs/screenshots.md).
 
 ## Process
 
