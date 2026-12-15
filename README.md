@@ -12,6 +12,8 @@ Form, data model and flows live in Git and move from Dev to Staging through GitH
 
 **Scope:** the pipeline covers Dev → Staging. There is no production environment, because of license limits in this test project. Production would be a further deploy stage with its own settings, secrets and approval; that stage is not built here.
 
+Screenshots of the running project: [docs/screenshots.md](docs/screenshots.md).
+
 ## Process
 
 ```mermaid
